@@ -1,4 +1,4 @@
-# Discrete Math Formulas (F_* Registry) — The Orange Paper
+# Formulas
 
 ## Index of Formulas
 

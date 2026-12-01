@@ -59,6 +59,7 @@ $$result \in \{\text{true}, \text{false}\}$$
             self.assertIn("; compare `script_sig_len > 0`.", doc)
             self.assertIn("**Shared body**:\n\n<picture>", doc)
             self.assertEqual(doc.splitlines()[2], "## Index of Formulas")
+            self.assertEqual(doc.splitlines()[0], "# Formulas")
             appendix, footer = doc.split("\n## About this registry\n")
             self.assertIn("**Shared body**:", appendix)
             self.assertIn("**1 behavioral formulas**", footer)

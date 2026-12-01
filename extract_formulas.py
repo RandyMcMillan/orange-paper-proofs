@@ -34,7 +34,7 @@ INLINE_TOKEN = re.compile(
     r"|(?<![\\$])\$(?![\s$])(?P<tex>(?:\\.|[^\\$`])+?)(?<!\s)\$(?!\$)"
 )
 
-TITLE = "# Discrete Math Formulas (F_* Registry) — The Orange Paper"
+TITLE = "# Formulas"
 
 FOOTER = """---
 
