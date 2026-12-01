@@ -33,7 +33,6 @@ INLINE_TOKEN = re.compile(
     r"|\$`(?P<protected>[^`]+)`\$"                       # protected math
     r"|(?<![\\$])\$(?![\s$])(?P<tex>(?:\\.|[^\\$`])+?)(?<!\s)\$(?!\$)"
 )
-TRUNC = 70
 
 HEADER = """# Discrete Math Formulas (F_* Registry) — The Orange Paper
 
@@ -200,8 +199,6 @@ def index_line(name, path, block, image):
     label = f"- **{name}** ({path})"
     if not math:
         return label
-    if len(math) > TRUNC:
-        return f"{label} — `{math[:TRUNC]} …`"
     return f"{label} — {image(display_tex(math), False)}"
 
 

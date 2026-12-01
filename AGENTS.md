@@ -25,7 +25,7 @@ Guidance for agents and contributors working in this repo.
   - Formula blocks start at `**Formula** (**F_*...**)` and terminate on: any heading, the next Formula block, blockquote (`> `), code fences, or any anchored bold line `**...**` (≤60 chars). `---` lines do NOT terminate.
   - Index path = last two levels of the full heading stack (including the level-1 document title). Italic path = heading levels ≥ 3 (falls back to the index path).
   - Blocks are grouped under the spec's level-2 headings; the `## {heading}` line is emitted only when the level-2 heading changes, otherwise blocks are separated by `---`.
-  - Index math is the first `$$...$$` line. Render complete previews as images; if over 70 characters, show the first 70 + ` …` as literal code rather than parsing incomplete TeX.
+  - Index math is the complete first `$$...$$` line, rendered as an image. Do not truncate TeX or fall back to source text for long equations; the image renderer wraps them to a phone-friendly width.
   - Render equations in the registry, prose, and appendix as local PNG images, not GitHub-specific math markup (GitHub Mobile displays that markup literally). Preserve TeX in image alternative text and literal code examples unchanged.
   - Image filenames hash TeX and display mode. Regenerate and commit the assets with the document; prune only obsolete generated image filenames. The renderer must reject invalid TeX and equations exceeding its 300px layout, not silently emit errors or clipped images.
   - Published image links use the raw GitHub CDN, avoiding `/raw` redirect failures for hundreds of image loads. Use `--image-base-url formula-images` for relative links in offline copies.

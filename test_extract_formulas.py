@@ -53,13 +53,6 @@ $$result \in \{\text{true}, \text{false}\}$$
             self.assertIn("; compare `script_sig_len > 0`.", doc)
             self.assertIn("**Shared body**:\n\n<img ", doc)
 
-    def test_truncation_does_not_render_partial_tex(self):
-        image = lambda tex, display: f"<image>{tex}</image>"
-        prefix = "x" * 64 + r"\text{"
-        self.assertTrue(index_line("F", "P", f"$${prefix}abc}}$$", image).endswith(f"`{prefix} …`"))
-        exact = "x" * 70
-        self.assertTrue(index_line("F", "P", f"$${exact}$$", image).endswith(f"<image>{exact}</image>"))
-
     def test_inline_escapes_and_code_examples(self):
         source = r"""odd-$k$, $\text{min\_height}$ and `$x$`; already $`t_0`$.
 ~~~text
@@ -77,11 +70,12 @@ $$not math$$
         self.assertEqual(format_math(source, image), expected)
         self.assertEqual(calls, [("k", False), (r"\text{min\_height}", False), ("t_0", False)])
 
-    def test_long_images_wrap_and_regenerate_deterministically(self):
+    def test_long_index_equations_wrap_without_truncating_tex(self):
         images = FormulaImages()
         tex = (r"\text{FindAndDelete}(script, \text{SerializePush}(sig)) == "
                r"\text{RemoveExactPush}(script, \text{SerializePush}(sig))")
-        template = images(tex, True) + "\n" + images(tex, False)
+        template = images(tex, True) + "\n" + index_line(
+            "F_FindAndDelete", "Scripts", f"$${tex}$$", images)
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "FORMULAS.md"
             doc = images.write(template, output)
@@ -98,6 +92,8 @@ $$not math$$
                 self.assertEqual((assets / name).read_bytes(), content)
             parser = ImageParser()
             parser.feed(doc)
+            self.assertEqual([image["alt"] for image in parser.images], [tex, tex])
+            self.assertNotIn(" …", doc)
             for image in parser.images:
                 self.assertLessEqual(int(image["width"]), 304)
                 self.assertGreater(int(image["height"]), 32)
