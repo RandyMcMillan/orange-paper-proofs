@@ -7,7 +7,7 @@ Guidance for agents and contributors working in this repo.
 - `extract_proofs.py` — extracts every formal statement (Theorem/Lemma/Corollary/Proposition) + proof from `BTCDecoded/blvm-spec` `PROTOCOL.md` into `bitcoin-consensus-mathematical-proofs.md`.
 - `extract_formulas.py` — extracts the `F_*` formula registry (125 behavioral formulas, grouped by spec section, with index) plus the `VERIFIED_FORMULAS.md` sidecar appendix into `FORMULAS.md`.
 - `lean/SpecLock/` — hand-curated Lean 4 spec-lock model. Not machine-extractable; CI verifies it builds.
-- `github/workflows/extract.yml` — the CI workflow. It must live at `.github/workflows/extract.yml` to activate; it is committed under `github/` because the authoring token cannot write the dot path. Rename the folder after merge.
+- `.github/workflows/extract.yml` — the CI workflow.
 
 ## Regenerating outputs (automation rules)
 
