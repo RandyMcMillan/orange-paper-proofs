@@ -195,11 +195,13 @@ def format_math(markdown, image):
 
 
 def index_line(name, path, block, image):
+    # Section, name and equation each get their own line. Italicising the
+    # section also stops paths such as "5. State ..." from parsing as a list.
+    lines = [f"- *{path}*", f"  **{name}**"]
     math = first_display_math(block.split("\n"))
-    label = f"- **{name}** ({path})"
-    if not math:
-        return label
-    return f"{label} — {image(display_tex(math), False)}"
+    if math:
+        lines.append("  " + image(display_tex(math), False))
+    return "<br>\n".join(lines)
 
 
 def render(entries, sidecar_text, image):
