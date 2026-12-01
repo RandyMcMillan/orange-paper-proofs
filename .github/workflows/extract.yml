@@ -11,6 +11,9 @@ on:
       - 'extract_proofs.py'
       - 'extract_formulas.py'
       - 'test_extract_formulas.py'
+      - 'render_formula_images.mjs'
+      - 'package.json'
+      - 'package-lock.json'
       - 'lean/**'
       - '.github/workflows/extract.yml'
 
@@ -23,7 +26,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check GitHub formula formatting
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install local equation renderer
+        run: npm ci --no-audit --no-fund
+
+      - name: Check portable formula formatting
         run: python3 -m unittest -v test_extract_formulas
 
       - name: Fetch Orange Paper spec
@@ -41,8 +52,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- bitcoin-consensus-mathematical-proofs.md FORMULAS.md; then
-            git add bitcoin-consensus-mathematical-proofs.md FORMULAS.md
+          git add bitcoin-consensus-mathematical-proofs.md FORMULAS.md formula-images
+          if ! git diff --cached --quiet; then
             git commit -m "chore: refresh extracted proofs and formulas from BTCDecoded/blvm-spec@main"
             git push
             echo "committed refreshed extraction"

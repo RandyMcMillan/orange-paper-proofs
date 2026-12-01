@@ -1,6 +1,22 @@
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import struct
+import subprocess
+import tempfile
 import unittest
 
-from extract_formulas import extract, github_math, index_line, render
+from extract_formulas import FormulaImages, extract, format_math, index_line, render
+
+
+class ImageParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.images = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "img":
+            self.images.append(dict(attrs))
 
 
 class FormulaFormattingTests(unittest.TestCase):
@@ -14,19 +30,35 @@ The mask is $seq \mathbin{\&} 1$; compare `script_sig_len > 0`.
 **Shared body**:
 $$result \in \{\text{true}, \text{false}\}$$
 """
-        doc = render(extract(source), appendix)
+        images = FormulaImages()
+        template = render(extract(source), appendix, images)
         tex = r"script\_sig\_len > 0 \&\& t_1 < M_{max}"
-        self.assertIn(f"- **F_Check** (Scripts) — $`{tex}`$", doc)
-        self.assertIn(f"**Formula** (**F_Check**):\n\n```math\n{tex}\n```\n\nThe mask", doc)
-        self.assertIn(r"$`seq \mathbin{\&} 1`$; compare `script_sig_len > 0`", doc)
-        self.assertIn("**Shared body**:\n\n```math\n"
-                      r"result \in \{\text{true}, \text{false}\}" "\n```", doc)
+        with tempfile.TemporaryDirectory() as tmp:
+            doc = images.write(template, Path(tmp) / "FORMULAS.md")
+            parser = ImageParser()
+            parser.feed(doc)
+            self.assertEqual([image["alt"] for image in parser.images],
+                             [tex, tex, r"seq \mathbin{\&} 1",
+                              r"result \in \{\text{true}, \text{false}\}"])
+            for image in parser.images:
+                data = (Path(tmp) / image["src"]).read_bytes()
+                self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+                self.assertEqual(struct.unpack(">II", data[16:24]),
+                                 (int(image["width"]) * 3, int(image["height"]) * 3))
+                self.assertLessEqual(int(image["width"]), 304)
+            self.assertNotIn("$", doc)
+            self.assertNotIn("```math", doc)
+            self.assertNotIn("@@FORMULA:", doc)
+            self.assertIn("**Formula** (**F_Check**):\n\n<img ", doc)
+            self.assertIn("; compare `script_sig_len > 0`.", doc)
+            self.assertIn("**Shared body**:\n\n<img ", doc)
 
-    def test_truncation_does_not_send_partial_tex_to_mathjax(self):
+    def test_truncation_does_not_render_partial_tex(self):
+        image = lambda tex, display: f"<image>{tex}</image>"
         prefix = "x" * 64 + r"\text{"
-        self.assertTrue(index_line("F", "P", f"$${prefix}abc}}$$").endswith(f"`{prefix} …`"))
+        self.assertTrue(index_line("F", "P", f"$${prefix}abc}}$$", image).endswith(f"`{prefix} …`"))
         exact = "x" * 70
-        self.assertTrue(index_line("F", "P", f"$${exact}$$").endswith(f"$`{exact}`$"))
+        self.assertTrue(index_line("F", "P", f"$${exact}$$", image).endswith(f"<image>{exact}</image>"))
 
     def test_inline_escapes_and_code_examples(self):
         source = r"""odd-$k$, $\text{min\_height}$ and `$x$`; already $`t_0`$.
@@ -34,6 +66,49 @@ $$result \in \{\text{true}, \text{false}\}$$
 $$not math$$
 ~~~
 """
-        expected = source.replace("$k$", "$`k`$").replace(
-            r"$\text{min\_height}$", r"$`\text{min\_height}`$")
-        self.assertEqual(github_math(source), expected)
+        calls = []
+
+        def image(tex, display):
+            calls.append((tex, display))
+            return "[equation]"
+
+        expected = source.replace("$k$", "[equation]").replace(
+            r"$\text{min\_height}$", "[equation]").replace("$`t_0`$", "[equation]")
+        self.assertEqual(format_math(source, image), expected)
+        self.assertEqual(calls, [("k", False), (r"\text{min\_height}", False), ("t_0", False)])
+
+    def test_long_images_wrap_and_regenerate_deterministically(self):
+        images = FormulaImages()
+        tex = (r"\text{FindAndDelete}(script, \text{SerializePush}(sig)) == "
+               r"\text{RemoveExactPush}(script, \text{SerializePush}(sig))")
+        template = images(tex, True) + "\n" + images(tex, False)
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "FORMULAS.md"
+            doc = images.write(template, output)
+            assets = Path(tmp) / "formula-images"
+            before = {file.name: file.read_bytes() for file in assets.iterdir()}
+            stale = assets / ("0" * 64 + ".png")
+            stale.write_bytes(b"obsolete generated image")
+            unrelated = assets / "unrelated.png"
+            unrelated.write_bytes(b"do not delete")
+            self.assertEqual(images.write(template, output), doc)
+            self.assertFalse(stale.exists())
+            self.assertEqual(unrelated.read_bytes(), b"do not delete")
+            for name, content in before.items():
+                self.assertEqual((assets / name).read_bytes(), content)
+            parser = ImageParser()
+            parser.feed(doc)
+            for image in parser.images:
+                self.assertLessEqual(int(image["width"]), 304)
+                self.assertGreater(int(image["height"]), 32)
+
+    def test_invalid_tex_fails_instead_of_generating_an_error_image(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run(
+                ["node", str(Path(__file__).with_name("render_formula_images.mjs")), tmp],
+                input=json.dumps([{"id": "bad", "tex": r"\notARealCommand", "display": True}]),
+                text=True, capture_output=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Undefined control sequence", result.stderr)
+            self.assertFalse((Path(tmp) / "bad.png").exists())

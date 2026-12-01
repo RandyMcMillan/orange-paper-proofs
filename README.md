@@ -8,8 +8,8 @@ A scheduled [GitHub Actions workflow](.github/workflows/extract.yml) runs daily 
 
 1. Fetches the latest `PROTOCOL.md` and `VERIFIED_FORMULAS.md` from `BTCDecoded/blvm-spec@main`.
 2. `extract_proofs.py` regenerates [`bitcoin-consensus-mathematical-proofs.md`](bitcoin-consensus-mathematical-proofs.md) — all formal statements with their proofs, verbatim.
-3. `extract_formulas.py` regenerates [`FORMULAS.md`](FORMULAS.md) — the `F_*` formula registry (125 behavioral formulas grouped by spec section, index, plus the type-level tautology sidecar appendix).
-4. If either output changed, the workflow commits and pushes the refresh.
+3. `extract_formulas.py` regenerates [`FORMULAS.md`](FORMULAS.md) and its `formula-images/` assets — the `F_*` formula registry (125 behavioral formulas grouped by spec section, index, plus the type-level tautology sidecar appendix).
+4. If either document or its generated images changed, the workflow commits and pushes the refresh.
 5. A `lean` job builds the [`lean/`](lean/) spec-lock model (`lake build`, toolchain `leanprover/lean4:v4.22.0`) and gates it: any `sorry`, `admit`, `native_decide`, `axiom`, `opaque`, or `noncomputable` fails the build.
 
 The `lean/` model is hand-curated (spec sentences locked via `@[spec_lock "<file>#<anchor>"]` attributes); it cannot be machine-extracted, but CI verifies it builds cleanly on every relevant change.
@@ -17,6 +17,9 @@ The `lean/` model is hand-curated (spec sentences locked via `@[spec_lock "<file
 ## Usage
 
 ```sh
+# install the local equation renderer (Node.js 22+)
+npm ci
+
 # fetch the spec from GitHub and extract everything
 python3 extract_proofs.py
 python3 extract_formulas.py
@@ -26,10 +29,15 @@ python3 extract_proofs.py --source PROTOCOL.md --output out.md
 python3 extract_formulas.py --source PROTOCOL.md --sidecar VERIFIED_FORMULAS.md --output FORMULAS.md
 ```
 
-No dependencies beyond the Python 3 standard library.
+The proof extractor needs only Python 3. Formula extraction additionally needs
+Node.js 22+ and the pinned npm dependencies. MathJax and Sharp render equations
+locally as PNG images; no external equation-rendering service is used.
+
+Run the formatting regressions with `python3 -m unittest -v test_extract_formulas`.
 
 ## Output
 
 - `bitcoin-consensus-mathematical-proofs.md` — all extracted statements verbatim, grouped by spec section, with an index noting which statements carry explicit proofs in the source.
-- `FORMULAS.md` — the discrete-math obligations (`F_*` registry) that `blvm-spec-lock` verifies against the Rust implementation (Z3) and that the `lean/` model proves as theorems. GitHub renders the full equations as display math. Index previews longer than 70 characters are shown as truncated source; the full equations appear in the corresponding sections below.
+- `FORMULAS.md` — the discrete-math obligations (`F_*` registry) that `blvm-spec-lock` verifies against the Rust implementation (Z3) and that the `lean/` model proves as theorems. Equations use repository-hosted images rather than viewer-specific math markup, including in prose and the appendix. Long equations wrap to a phone-friendly width, with high-resolution images on a white background for legibility in either theme. TeX remains available in image alternative text. Index previews longer than 70 characters remain truncated source; the full equations appear below.
+- `formula-images/` — generated, deduplicated equation PNGs. Keep this directory alongside `FORMULAS.md` when copying it; `--output` writes images next to the requested document. Do not edit the images by hand.
 - `lean/SpecLock/` — Lean 4 theorems locking spec sentences (e.g. Theorems 6.2.1–6.2.3, 7.1) with no sorry/axioms.

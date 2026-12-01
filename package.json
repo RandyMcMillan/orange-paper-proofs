@@ -1,0 +1,12 @@
+{
+  "name": "orange-paper-formula-images",
+  "private": true,
+  "description": "Render formula images for Markdown viewers without math support.",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "mathjax": "4.1.3",
+    "sharp": "0.35.6"
+  }
+}

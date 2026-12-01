@@ -6,14 +6,16 @@ Guidance for agents and contributors working in this repo.
 
 - `extract_proofs.py` — extracts every formal statement (Theorem/Lemma/Corollary/Proposition) + proof from `BTCDecoded/blvm-spec` `PROTOCOL.md` into `bitcoin-consensus-mathematical-proofs.md`.
 - `extract_formulas.py` — extracts the `F_*` formula registry (125 behavioral formulas, grouped by spec section, with index) plus the `VERIFIED_FORMULAS.md` sidecar appendix into `FORMULAS.md`.
+- `render_formula_images.mjs` — renders extracted TeX locally with MathJax and Sharp into generated `formula-images/` PNGs.
 - `lean/SpecLock/` — hand-curated Lean 4 spec-lock model. Not machine-extractable; CI verifies it builds.
 - `.github/workflows/extract.yml` — the CI workflow.
 
 ## Regenerating outputs (automation rules)
 
-- Both markdown outputs are **generated files**. Never hand-edit them; change the extractors instead.
+- Both markdown outputs and `formula-images/` are **generated files**. Never hand-edit them; change the extractors or renderer instead.
 - Regenerate with:
   ```sh
+  npm ci
   python3 extract_proofs.py --source PROTOCOL.md --output bitcoin-consensus-mathematical-proofs.md
   python3 extract_formulas.py --source PROTOCOL.md --sidecar VERIFIED_FORMULAS.md --output FORMULAS.md
   ```
@@ -23,8 +25,9 @@ Guidance for agents and contributors working in this repo.
   - Formula blocks start at `**Formula** (**F_*...**)` and terminate on: any heading, the next Formula block, blockquote (`> `), code fences, or any anchored bold line `**...**` (≤60 chars). `---` lines do NOT terminate.
   - Index path = last two levels of the full heading stack (including the level-1 document title). Italic path = heading levels ≥ 3 (falls back to the index path).
   - Blocks are grouped under the spec's level-2 headings; the `## {heading}` line is emitted only when the level-2 heading changes, otherwise blocks are separated by `---`.
-  - Index math is the first `$$...$$` line. Render complete previews as GitHub inline math; if over 70 characters, show the first 70 + ` …` as literal code rather than parsing incomplete TeX.
-  - Render standalone `$$...$$` lines as fenced `math` blocks in both the registry and appendix. Use GitHub's backtick-protected inline math in prose so Markdown does not consume TeX escapes.
+  - Index math is the first `$$...$$` line. Render complete previews as images; if over 70 characters, show the first 70 + ` …` as literal code rather than parsing incomplete TeX.
+  - Render equations in the registry, prose, and appendix as local PNG images, not GitHub-specific math markup (GitHub Mobile displays that markup literally). Preserve TeX in image alternative text and literal code examples unchanged.
+  - Image filenames hash TeX and display mode. Regenerate and commit the assets with the document; prune only obsolete generated image filenames. The renderer must reject invalid TeX and equations exceeding its 300px layout, not silently emit errors or clipped images.
 
 ## Curating the lean/ spec-lock model
 
@@ -50,5 +53,5 @@ The `lean/` model is hand-curated: nothing generates it, and CI cannot check sem
 `extract.yml` runs daily 06:00 UTC, on dispatch, and on pushes to `master` touching the extractors, `lean/`, or the workflow:
 
 1. Fetches `PROTOCOL.md` + `VERIFIED_FORMULAS.md` from upstream.
-2. Regenerates both markdown outputs; commits either if changed.
+2. Installs the pinned npm renderer, checks formula formatting, and regenerates both markdown outputs and equation images; commits changed outputs together.
 3. `lean` job: installs elan, `lake build`, and gates against `sorry|admit|native_decide|axiom|opaque|noncomputable`.
