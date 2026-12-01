@@ -109,6 +109,20 @@ $$not math$$
             self.assertIn("Undefined control sequence", result.stderr)
             self.assertFalse((Path(tmp) / "bad.png").exists())
 
+    def test_text_mode_escapes_render_as_underscores(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(
+                ["node", str(Path(__file__).with_name("render_formula_images.mjs")), tmp],
+                input=json.dumps([
+                    {"id": "text", "tex": r"\text{min\_height}", "display": True},
+                    {"id": "math", "tex": r"\mathrm{min\_height}", "display": True},
+                ]),
+                text=True, capture_output=True, check=True,
+            )
+            print("\n==== \\text{min\\_height} must not show a literal backslash ====")
+            self.assertEqual((Path(tmp) / "text.png").read_bytes(),
+                             (Path(tmp) / "math.png").read_bytes())
+
     def test_cdn_links_keep_generated_assets_local(self):
         images = FormulaImages(IMAGE_BASE + "/")
         template = images("result == 0", True)

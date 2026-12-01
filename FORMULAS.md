@@ -78,7 +78,7 @@ Equations are generated images so they also display in Markdown viewers without 
 - **F_SubsidyFloorHalf** (6. Economic Model › 6.1 Block Subsidy) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/1b31a45f7cbcf3d28eb62e23be18369f4940eb069ca7a92d8e88c9029918c302.png" alt="\text{result} = 0" width="73" height="16" align="middle">
 - **F_TotalSupplyNonNeg** (6. Economic Model › 6.2 Total Supply) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
 - **F_TotalSupplyMonoStep** (6. Economic Model › 6.2 Total Supply) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/802693cf6c932422735a0cbac640efae6955136148f461f9d6e9b32a17c6f724.png" alt="result \geq supply" width="113" height="19" align="middle">
-- **F_TotalSupplyBound** (6. Economic Model › 6.2 Total Supply) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/5df28d3fc05a658eb0bdd093ae5dc8fa16795f7d0667dc63c6a34d283efa3bb0.png" alt="result \leq \text{MAX\_MONEY}" width="182" height="20" align="middle">
+- **F_TotalSupplyBound** (6. Economic Model › 6.2 Total Supply) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/5df28d3fc05a658eb0bdd093ae5dc8fa16795f7d0667dc63c6a34d283efa3bb0.png" alt="result \leq \text{MAX\_MONEY}" width="174" height="18" align="middle">
 - **F_TotalSupplyExact** (6. Economic Model › 6.2 Total Supply) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/575d1882746c870c042a7a522c98d6b28d8ca68ef92377507dcb9dd6246dcb3e.png" alt="result == 2099999997690000" width="208" height="16" align="middle">
 - **F_IssuedSupplyBelowCap** (6. Economic Model › 6.2 Total Supply) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/206c63d3437d46e1be5ae4a2d07f8a0298a5fc4185ad1ba57f7e6a10f38cfea6.png" alt="result \leq MAX\_MONEY" width="183" height="18" align="middle">
 - **F_FeeNonNeg** (6. Economic Model › 6.5 Fee Market) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
@@ -661,7 +661,7 @@ When both minimum height and minimum time are <img src="https://raw.githubuserco
 
 <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/dda8f7f3c60a0d6678e8638853ed801560ef4c2f0df9f94257cbad07e49911c5.png" alt="result = 0" width="76" height="16" align="middle">
 
-When a minimum block height constraint is active (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/1318ce040f23534a4bf3dff19c155a3783bcf648e0a4badb99409b11c21a0fee.png" alt="\text{min\_height} \geq 0" width="117" height="20" align="middle">) and the current block height does not exceed it (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/32195970296223ccc81a51a415c7fc0954420c5cc3dfc7045e16ca468e0efc2b.png" alt="\text{block\_height} \leq \text{min\_height}" width="203" height="20" align="middle">), EvaluateSequenceLocks returns false (locks not satisfied). The height guard `block_height > min_height` is false, short-circuiting the conjunction to false.
+When a minimum block height constraint is active (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/1318ce040f23534a4bf3dff19c155a3783bcf648e0a4badb99409b11c21a0fee.png" alt="\text{min\_height} \geq 0" width="109" height="19" align="middle">) and the current block height does not exceed it (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/32195970296223ccc81a51a415c7fc0954420c5cc3dfc7045e16ca468e0efc2b.png" alt="\text{block\_height} \leq \text{min\_height}" width="187" height="19" align="middle">), EvaluateSequenceLocks returns false (locks not satisfied). The height guard `block_height > min_height` is false, short-circuiting the conjunction to false.
 
 ---
 
@@ -671,7 +671,7 @@ When a minimum block height constraint is active (<img src="https://raw.githubus
 
 <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/8c8fc406b9da18c15ec5c177b462e7a8b51ef24d9796eab255f02cb13c45f6a4.png" alt="result == true" width="110" height="16" align="middle">
 
-When a minimum block height constraint is active (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/1318ce040f23534a4bf3dff19c155a3783bcf648e0a4badb99409b11c21a0fee.png" alt="\text{min\_height} \geq 0" width="117" height="20" align="middle">) and the block height strictly exceeds it (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/694746ac5ed1e5b501f640ad07f5077a220099a7ba7542cc580b7180625660f4.png" alt="\text{block\_height} &gt; \text{min\_height}" width="203" height="20" align="middle">), and there is no time constraint (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d06076647394921cd08fd5ccebda869da38882eddafa6c5adf4cab50cff937e5.png" alt="\text{min\_time} &lt; 0" width="105" height="20" align="middle">), EvaluateSequenceLocks returns true (height locks satisfied).
+When a minimum block height constraint is active (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/1318ce040f23534a4bf3dff19c155a3783bcf648e0a4badb99409b11c21a0fee.png" alt="\text{min\_height} \geq 0" width="109" height="19" align="middle">) and the block height strictly exceeds it (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/694746ac5ed1e5b501f640ad07f5077a220099a7ba7542cc580b7180625660f4.png" alt="\text{block\_height} &gt; \text{min\_height}" width="187" height="19" align="middle">), and there is no time constraint (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d06076647394921cd08fd5ccebda869da38882eddafa6c5adf4cab50cff937e5.png" alt="\text{min\_time} &lt; 0" width="97" height="17" align="middle">), EvaluateSequenceLocks returns true (height locks satisfied).
 
 ---
 
@@ -681,7 +681,7 @@ When a minimum block height constraint is active (<img src="https://raw.githubus
 
 <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/dda8f7f3c60a0d6678e8638853ed801560ef4c2f0df9f94257cbad07e49911c5.png" alt="result = 0" width="76" height="16" align="middle">
 
-When a minimum timestamp constraint is active (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/e8102b681b02111fb56257d68b1c7e49d85fdb0f37db01d41b7bd108d7ad5969.png" alt="\text{min\_time} \geq 0" width="105" height="20" align="middle">) and the current block time does not exceed it (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/eeb49e44ffb25cb283bebe920882422cdaf7ecb25e26557dbc726589565b86c0.png" alt="\text{time} \leq \text{min\_time}" width="128" height="20" align="middle">), EvaluateSequenceLocks returns false (time locks not satisfied). The time guard `time > min_time` is false, short-circuiting the conjunction to false. Symmetric to F_EvalSeqLocksHeightNotMet.
+When a minimum timestamp constraint is active (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/e8102b681b02111fb56257d68b1c7e49d85fdb0f37db01d41b7bd108d7ad5969.png" alt="\text{min\_time} \geq 0" width="97" height="17" align="middle">) and the current block time does not exceed it (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/eeb49e44ffb25cb283bebe920882422cdaf7ecb25e26557dbc726589565b86c0.png" alt="\text{time} \leq \text{min\_time}" width="120" height="17" align="middle">), EvaluateSequenceLocks returns false (time locks not satisfied). The time guard `time > min_time` is false, short-circuiting the conjunction to false. Symmetric to F_EvalSeqLocksHeightNotMet.
 
 ---
 
@@ -691,7 +691,7 @@ When a minimum timestamp constraint is active (<img src="https://raw.githubuserc
 
 <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/8c8fc406b9da18c15ec5c177b462e7a8b51ef24d9796eab255f02cb13c45f6a4.png" alt="result == true" width="110" height="16" align="middle">
 
-When a minimum timestamp constraint is active (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/e8102b681b02111fb56257d68b1c7e49d85fdb0f37db01d41b7bd108d7ad5969.png" alt="\text{min\_time} \geq 0" width="105" height="20" align="middle">) and the block time strictly exceeds it (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/6f8e33e2739de61358daaedd61b8d989cbe7a108efd716d70121bd301b685663.png" alt="\text{time} &gt; \text{min\_time}" width="128" height="20" align="middle">), and there is no height constraint (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/b38fa4cfda712fbfcef06632515c549fd38b62d87aa6ec1a0f2d5056a7d85d2c.png" alt="\text{min\_height} &lt; 0" width="117" height="20" align="middle">), EvaluateSequenceLocks returns true (time locks satisfied). Symmetric to F_EvalSeqLocksHeightMet.
+When a minimum timestamp constraint is active (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/e8102b681b02111fb56257d68b1c7e49d85fdb0f37db01d41b7bd108d7ad5969.png" alt="\text{min\_time} \geq 0" width="97" height="17" align="middle">) and the block time strictly exceeds it (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/6f8e33e2739de61358daaedd61b8d989cbe7a108efd716d70121bd301b685663.png" alt="\text{time} &gt; \text{min\_time}" width="120" height="17" align="middle">), and there is no height constraint (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/b38fa4cfda712fbfcef06632515c549fd38b62d87aa6ec1a0f2d5056a7d85d2c.png" alt="\text{min\_height} &lt; 0" width="109" height="19" align="middle">), EvaluateSequenceLocks returns true (time locks satisfied). Symmetric to F_EvalSeqLocksHeightMet.
 
 ---
 
@@ -701,7 +701,7 @@ When a minimum timestamp constraint is active (<img src="https://raw.githubuserc
 
 <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/8c8fc406b9da18c15ec5c177b462e7a8b51ef24d9796eab255f02cb13c45f6a4.png" alt="result == true" width="110" height="16" align="middle">
 
-When both a height constraint and a timestamp constraint are active and both are satisfied (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/694746ac5ed1e5b501f640ad07f5077a220099a7ba7542cc580b7180625660f4.png" alt="\text{block\_height} &gt; \text{min\_height}" width="203" height="20" align="middle"> and <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/6f8e33e2739de61358daaedd61b8d989cbe7a108efd716d70121bd301b685663.png" alt="\text{time} &gt; \text{min\_time}" width="128" height="20" align="middle">), EvaluateSequenceLocks returns true. Both guard clauses evaluate to true, so their conjunction holds.
+When both a height constraint and a timestamp constraint are active and both are satisfied (<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/694746ac5ed1e5b501f640ad07f5077a220099a7ba7542cc580b7180625660f4.png" alt="\text{block\_height} &gt; \text{min\_height}" width="187" height="19" align="middle"> and <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/6f8e33e2739de61358daaedd61b8d989cbe7a108efd716d70121bd301b685663.png" alt="\text{time} &gt; \text{min\_time}" width="120" height="17" align="middle">), EvaluateSequenceLocks returns true. Both guard clauses evaluate to true, so their conjunction holds.
 
 ---
 
@@ -857,9 +857,9 @@ heights is this step plus **F_SubsidyPiecewise** (<img src="https://raw.githubus
 
 **Formula** (**F_TotalSupplyBound**):
 
-<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/9c035bbd8a101f283ca5793d07d2b8f268f5f41ab56393c9035a72d293e515ed.png" alt="result \leq \text{MAX\_MONEY}" width="182" height="20" align="middle">
+<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/9c035bbd8a101f283ca5793d07d2b8f268f5f41ab56393c9035a72d293e515ed.png" alt="result \leq \text{MAX\_MONEY}" width="174" height="18" align="middle">
 
-Overflow-guard invariant: <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/5df28d3fc05a658eb0bdd093ae5dc8fa16795f7d0667dc63c6a34d283efa3bb0.png" alt="result \leq \text{MAX\_MONEY}" width="182" height="20" align="middle">. Issued supply is strictly below this cap (Theorems 6.2.3 and 6.1.2).
+Overflow-guard invariant: <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/5df28d3fc05a658eb0bdd093ae5dc8fa16795f7d0667dc63c6a34d283efa3bb0.png" alt="result \leq \text{MAX\_MONEY}" width="174" height="18" align="middle">. Issued supply is strictly below this cap (Theorems 6.2.3 and 6.1.2).
 
 ---
 
@@ -870,7 +870,7 @@ Overflow-guard invariant: <img src="https://raw.githubusercontent.com/RandyMcMil
 <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/9a38cf7e5f3462e4412ca2903cda80716a72a1a4d0b27c3ed494fc96c4fb42e3.png" alt="result == 2099999997690000" width="208" height="16" align="middle">
 
 Issued supply after 33 halvings:
-<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/247210142011e5c01805283d83fab4702d98261ca8bb7e3b4ba0fff846c327bd.png" alt="H \sum_{k=0}^{32} (\text{INITIAL\_SUBSIDY} \gg k) = 2{,}099{,}999{,}997{,}690{,}000" width="253" height="44" align="middle">.
+<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/247210142011e5c01805283d83fab4702d98261ca8bb7e3b4ba0fff846c327bd.png" alt="H \sum_{k=0}^{32} (\text{INITIAL\_SUBSIDY} \gg k) = 2{,}099{,}999{,}997{,}690{,}000" width="245" height="44" align="middle">.
 
 ---
 
@@ -964,7 +964,7 @@ This is the lockable integer claim. It does not lock a real-valued fixed point.
 <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/8bab0406fe442db41ceb8884420e21897d7261425cbf4beff598e56dc75f35b5.png" alt="result &gt; 0 \land result \leq 486604799" width="229" height="18" align="middle">
 
 <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/7eda629a6f322b068ff56a2f37666c22ec2049b99e52836fd2bf0b335d76148d.png" alt="\text{GetNextWorkRequired}" width="166" height="19" align="middle"> clamps compact bits to
-<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/86e906735c3bba43f0c374271ff20fc2b53cf9348081c63925d975716e87f000.png" alt="\text{MAX\_TARGET} = \text{0x1d00ffff} = 486604799" width="217" height="40" align="middle"> and rejects <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/fd681401f4a978ad039c384466f416990f68fed477a80e2b1925799a6b6aab5b.png" alt="0" width="12" height="16" align="middle">.
+<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/86e906735c3bba43f0c374271ff20fc2b53cf9348081c63925d975716e87f000.png" alt="\text{MAX\_TARGET} = \text{0x1d00ffff} = 486604799" width="209" height="40" align="middle"> and rejects <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/fd681401f4a978ad039c384466f416990f68fed477a80e2b1925799a6b6aab5b.png" alt="0" width="12" height="16" align="middle">.
 
 ---
 

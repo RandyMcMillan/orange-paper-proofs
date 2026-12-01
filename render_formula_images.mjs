@@ -5,9 +5,9 @@ import MathJax from 'mathjax';
 import sharp from 'sharp';
 
 const mathjax = await MathJax.init({
-  loader: {load: ['input/tex-base', '[tex]/ams', '[tex]/newcommand', 'output/svg']},
+  loader: {load: ['input/tex-base', '[tex]/ams', '[tex]/newcommand', '[tex]/textmacros', 'output/svg']},
   tex: {
-    packages: ['base', 'ams', 'newcommand'],
+    packages: ['base', 'ams', 'newcommand', 'textmacros'],
     formatError: (_jax, error) => { throw error; },
   },
   svg: {
