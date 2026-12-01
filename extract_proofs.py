@@ -52,9 +52,17 @@ def terminates(line):
         return True
     if re.match(r"^>\s", line):
         return True
+    if line.startswith("**Remark"):
+        return True
     m = re.match(r"^\*\*([^*]{1,60})\*\*", line)
     if m and not (ALLOWED_BOLD.match(line) or PROOF_LINE.match(line)):
-        return True
+        after = line[m.end():].strip()
+        # A bold line terminates the block only when it is a label:
+        # standalone ("**Properties**") or a definition ("**X**: ...",
+        # "**X** (note): ..."). Bold followed by prose ("**F_A**, **F_B** ...")
+        # is a sentence continuation inside the proof.
+        if after == "" or re.match(r"^(\(.*\))?\s*:", after):
+            return True
     return False
 
 
