@@ -40,12 +40,13 @@ for (const {id, tex, display} of equations) {
   }
   adaptor.setAttribute(svg, 'width', `${width}px`);
   adaptor.setAttribute(svg, 'height', `${height}px`);
-  // A white background keeps black glyphs legible in dark-mode image viewers.
-  await sharp(Buffer.from(adaptor.serializeXML(svg)), {density: 216})
-    .flatten({background: '#ffffff'})
-    .extend({top: 6, bottom: 6, left: 6, right: 6, background: '#ffffff'})
-    .png()
-    .toFile(path.join(output, `${id}.png`));
+  for (const [theme, ink] of Object.entries({light: '#707070', dark: '#c0c0c0'})) {
+    adaptor.setAttribute(svg, 'color', ink);
+    await sharp(Buffer.from(adaptor.serializeXML(svg)), {density: 216})
+      .extend({top: 6, bottom: 6, left: 6, right: 6, background: 'transparent'})
+      .png()
+      .toFile(path.join(output, `${id}-${theme}.png`));
+  }
   sizes[id] = {width: width + 4, height: height + 4};
 }
 

@@ -69,16 +69,19 @@ class FormulaImages:
             text=True, stdout=subprocess.PIPE, check=True,
         )
         sizes = json.loads(result.stdout)
+        assets = set()
         for identifier, equation in self.equations.items():
             width, height = sizes[identifier]["width"], sizes[identifier]["height"]
-            source = html.escape(f"{self.image_base_url}/{identifier}.png", quote=True)
-            image = (f'<img src="{source}" '
+            base = html.escape(f"{self.image_base_url}/{identifier}", quote=True)
+            image = (f'<picture><source media="(prefers-color-scheme: dark)" '
+                     f'srcset="{base}-dark.png"><img src="{base}-light.png" '
                      f'alt="{html.escape(equation["alt"], quote=True)}" '
-                     f'width="{width}" height="{height}" align="middle">')
+                     f'width="{width}" height="{height}" align="middle"></picture>')
             markdown = markdown.replace(f"@@FORMULA:{identifier}@@", image)
-        # Only prune our content-addressed generated files, never other assets.
+            assets.update((f"{identifier}-light.png", f"{identifier}-dark.png"))
+        # Also prune legacy single-image assets, but leave unrelated PNGs alone.
         for file in directory.glob("*.png"):
-            if re.fullmatch(r"[0-9a-f]{64}\.png", file.name) and file.stem not in self.equations:
+            if re.fullmatch(r"[0-9a-f]{64}(?:-light|-dark)?\.png", file.name) and file.name not in assets:
                 file.unlink()
         return markdown
 
