@@ -1484,3 +1484,4 @@ $$result \geq 0$$
 
 **Formula** (**F_TapscriptSigOpNonNeg**):
 $$result \geq 0$$
+
