@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import unittest
 
-from extract_formulas import IMAGE_BASE, FormulaImages, extract, format_math, index_line, render
+from extract_formulas import IMAGE_BASE, FormulaImages, extract, format_math, index_line, render, typeset_tex
 
 
 class ImageParser(HTMLParser):
@@ -70,6 +70,23 @@ $$not math$$
             r"$\text{min\_height}$", "[equation]").replace("$`t_0`$", "[equation]")
         self.assertEqual(format_math(source, image), expected)
         self.assertEqual(calls, [("k", False), (r"\text{min\_height}", False), ("t_0", False)])
+
+    def test_code_typography_keeps_operators_literal_and_alt_text_unstyled(self):
+        predicate = r"len>=1\&\&(prefix\_nonzero!=0||last!=128)"
+        modulus = r"\forall byte: \text{SighashBase}(byte) = byte \% 32"
+        self.assertEqual(typeset_tex(predicate),
+                         r"\texttt{len~>=~1 \&\& (prefix\_nonzero~!=~0 || last~!=~128)}")
+        self.assertEqual(typeset_tex(modulus),
+                         r"\forall byte: \text{SighashBase}(byte) = byte \mathbin{\texttt{\%}} 32")
+        for math in (r"50\%", r"byte \bmod 32", r"||x||", r"\text{a || b}",
+                     r"t_1 < t_2 \&\& t_2 != 0"):
+            self.assertEqual(typeset_tex(math), math)
+        images = FormulaImages()
+        template = images(predicate, False) + "\n" + images(modulus, True)
+        with tempfile.TemporaryDirectory() as tmp:
+            parser = ImageParser()
+            parser.feed(images.write(template, Path(tmp) / "FORMULAS.md"))
+            self.assertEqual([i["alt"] for i in parser.images], [predicate, modulus])
 
     def test_long_index_equations_wrap_without_truncating_tex(self):
         images = FormulaImages()

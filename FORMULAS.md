@@ -19,7 +19,7 @@ Equations are generated images so they also display in Markdown viewers without 
   <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/0dc1145f87a2b61555aa3d7f1f9498e35fa87f14170658c69b467f86d8452665.png" alt="\text{FindAndDelete}(script, \text{SerializePush}(sig)) == \text{RemoveExactPush}(script, \text{SerializePush}(sig))" width="258" height="59" align="middle">
 - *5.1 Transaction Validation › 5.1.1 Transaction Sighash Calculation*<br>
   **F_SighashBase**<br>
-  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/ef55a20cf98ac332ef07c08675cc836c7a9a31ba3f62ed802a6b1f9e3d1ab211.png" alt="\forall byte: \text{SighashBase}(byte) = byte \% 32" width="262" height="20" align="middle">
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/b825b7d6f06efb9881d3249291ae47a9c29579a4919f168e67c7aa3c8f43fa51.png" alt="\forall byte: \text{SighashBase}(byte) = byte \% 32" width="264" height="20" align="middle">
 - *5. State Transition Functions › 5.2 Script Execution*<br>
   **F_CheckMultisigCountsPubkeys**<br>
   <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
@@ -316,13 +316,13 @@ Equations are generated images so they also display in Markdown viewers without 
   <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/3dca5dc3e5a01b265a973f002d3062e44a7568f60f1f45d1e3da0ec465987efb.png" alt="result = 0" width="76" height="16" align="middle">
 - *11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction*<br>
   **F_CastToBoolSummary**<br>
-  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d4112e1de6fc49af748f54eec3a93257bfd64e80e4f8f02c618e35ebdf1ee529.png" alt="result == (len &gt;= 1 \&amp;\&amp; (prefix\_nonzero != 0 || (last != 0 \&amp;\&amp; last != 128)))" width="248" height="59" align="middle">
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/7bc7c5d85baad5f0d451e81f5cd9079efb99d5075df889a1b02e6e5492991d18.png" alt="result == (len &gt;= 1 \&amp;\&amp; (prefix\_nonzero != 0 || (last != 0 \&amp;\&amp; last != 128)))" width="240" height="59" align="middle">
 - *11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction*<br>
   **F_UpgradableProgramShape**<br>
-  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/697f73f76a54536cf1be71223bf277568d8d5c52fea0561f858a5580bc95dc08.png" alt="result == (script\_sig\_len == 0 \&amp;\&amp; witness\_flag != 0 \&amp;\&amp; discourage == 0 \&amp;\&amp; len &gt;= 1 \&amp;\&amp; (prefix\_nonzero != 0 || (last != 0 \&amp;\&amp; last != 128)))" width="225" height="97" align="middle">
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a56c269a7b00da6852f22e0f518efa92625b591a1da5ac479809b3aa679bfba8.png" alt="result == (script\_sig\_len == 0 \&amp;\&amp; witness\_flag != 0 \&amp;\&amp; discourage == 0 \&amp;\&amp; len &gt;= 1 \&amp;\&amp; (prefix\_nonzero != 0 || (last != 0 \&amp;\&amp; last != 128)))" width="256" height="97" align="middle">
 - *11.1 Segregated Witness (SegWit) › 11.1.5 Witness Commitment Validation*<br>
   **F_WitnessCommitmentShape**<br>
-  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/8032c895c0de8c5b78383a60c6ff0676826d037ccafa3e4feeaeedc6ee3fb2d5.png" alt="result == ((has\_commitment == 0 \&amp;\&amp; any\_witness == 0) || (has\_commitment != 0 \&amp;\&amp; reserved\_len == 32 \&amp;\&amp; stored == implied\_hash(root, nonce)))" width="261" height="97" align="middle">
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/939dfa335e055ae47ea8e43bf7eea1c95a33cec1aa9b7cac97ca68c41bbbf052.png" alt="result == ((has\_commitment == 0 \&amp;\&amp; any\_witness == 0) || (has\_commitment != 0 \&amp;\&amp; reserved\_len == 32 \&amp;\&amp; stored == implied\_hash(root, nonce)))" width="265" height="97" align="middle">
 - *11.1 Segregated Witness (SegWit) › 11.1.8 Nested SegWit (P2WSH-in-P2SH, P2WPKH-in-P2SH)*<br>
   **F_NestedRedeemPushCanonical**<br>
   <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
@@ -422,7 +422,7 @@ Each input value is already in range. The running sum is checked after every add
 
 **Formula** (**F_SighashBase**):
 
-<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/25f8965c617f547439cb159a10d8b1c547cb28302292161a5abf8a3df1bf6c4f.png" alt="\forall byte: \text{SighashBase}(byte) = byte \% 32" width="262" height="20" align="middle">
+<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/95a9b6a57e38eaf77bfd235bf62195337df7695f07691a096804686c883b5664.png" alt="\forall byte: \text{SighashBase}(byte) = byte \% 32" width="264" height="20" align="middle">
 
 The base type is the low five bits. For a byte, <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/ca7d90445d1696e5c1bd626a7b0da052049343bc147898a8c41523cd449c2e6f.png" alt="byte \bmod 32 = byte \mathbin{\&amp;} 31" width="172" height="19" align="middle">.
 
@@ -1443,7 +1443,7 @@ An empty payload is not a true program.
 
 **Formula** (**F_CastToBoolSummary**):
 
-<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/69fe2aed5a0472ba1edc83e82b885523f584d6ab154fbe0e0a3a7b5bc6e3a1d5.png" alt="result == (len &gt;= 1 \&amp;\&amp; (prefix\_nonzero != 0 || (last != 0 \&amp;\&amp; last != 128)))" width="248" height="59" align="middle">
+<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/4909648e311f2190e2c342ba4c3e6f414ba0bbaa80a286771b8ff4ca3aaee180.png" alt="result == (len &gt;= 1 \&amp;\&amp; (prefix\_nonzero != 0 || (last != 0 \&amp;\&amp; last != 128)))" width="240" height="59" align="middle">
 
 ---
 
@@ -1451,7 +1451,7 @@ An empty payload is not a true program.
 
 **Formula** (**F_UpgradableProgramShape**):
 
-<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/837df2ea5410075e8f1e6955bfe8bd264d99363ae62c418d3203ced58eccd1a9.png" alt="result == (script\_sig\_len == 0 \&amp;\&amp; witness\_flag != 0 \&amp;\&amp; discourage == 0 \&amp;\&amp; len &gt;= 1 \&amp;\&amp; (prefix\_nonzero != 0 || (last != 0 \&amp;\&amp; last != 128)))" width="225" height="97" align="middle">
+<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/bddbafc3021d5573a1310396cd221bc7690931270430b590003944e1dc05e9e3.png" alt="result == (script\_sig\_len == 0 \&amp;\&amp; witness\_flag != 0 \&amp;\&amp; discourage == 0 \&amp;\&amp; len &gt;= 1 \&amp;\&amp; (prefix\_nonzero != 0 || (last != 0 \&amp;\&amp; last != 128)))" width="256" height="97" align="middle">
 
 The program accepts exactly when those gates are open and the payload summary is true.
 
@@ -1461,7 +1461,7 @@ The program accepts exactly when those gates are open and the payload summary is
 
 **Formula** (**F_WitnessCommitmentShape**):
 
-<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/be7f69a146a8513e8c54fce3b3d17f7cd431481e0814e9718cf5fae362c86eb4.png" alt="result == ((has\_commitment == 0 \&amp;\&amp; any\_witness == 0) || (has\_commitment != 0 \&amp;\&amp; reserved\_len == 32 \&amp;\&amp; stored == implied\_hash(root, nonce)))" width="261" height="97" align="middle">
+<img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/f09ad51ed247e08ce601b2fd4fb62e621f1b1e435800c1001d8a74c41da8dff3.png" alt="result == ((has\_commitment == 0 \&amp;\&amp; any\_witness == 0) || (has\_commitment != 0 \&amp;\&amp; reserved\_len == 32 \&amp;\&amp; stored == implied\_hash(root, nonce)))" width="265" height="97" align="middle">
 
 ---
 

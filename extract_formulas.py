@@ -49,10 +49,14 @@ class FormulaImages:
         self.image_base_url = image_base_url.rstrip("/")
 
     def __call__(self, tex, display):
+        typeset = typeset_tex(tex)
+        key = [tex, display]
+        if typeset != tex:
+            key.append(typeset)
         identifier = hashlib.sha256(
-            json.dumps([tex, display]).encode("utf-8")).hexdigest()
+            json.dumps(key).encode("utf-8")).hexdigest()
         self.equations[identifier] = {
-            "id": identifier, "tex": tex, "display": display,
+            "id": identifier, "tex": typeset, "alt": tex, "display": display,
         }
         return f"@@FORMULA:{identifier}@@"
 
@@ -69,7 +73,7 @@ class FormulaImages:
             width, height = sizes[identifier]["width"], sizes[identifier]["height"]
             source = html.escape(f"{self.image_base_url}/{identifier}.png", quote=True)
             image = (f'<img src="{source}" '
-                     f'alt="{html.escape(equation["tex"], quote=True)}" '
+                     f'alt="{html.escape(equation["alt"], quote=True)}" '
                      f'width="{width}" height="{height}" align="middle">')
             markdown = markdown.replace(f"@@FORMULA:{identifier}@@", image)
         # Only prune our content-addressed generated files, never other assets.
@@ -166,6 +170,23 @@ def display_tex(tex):
     tex = re.sub(r"(?<!\\)&&", r"\\&\\&", tex)
     return re.sub(r"(?<![\\\w])[a-zA-Z][a-zA-Z0-9]+(?:_[a-zA-Z][a-zA-Z0-9]+)+\b",
                   lambda m: m[0].replace("_", r"\_"), tex)
+
+
+def typeset_tex(tex):
+    # Keep compound code predicates literal, but let MathJax wrap at spaces.
+    code = tex.replace(r"\&", "&").replace(r"\_", "_")
+    if (re.search(r"[\w)] *(?:&&|\|\|) *[!(\w]", code)
+            and re.fullmatch(r"(?:\\[&_]|[a-zA-Z0-9(), <>=!&|+*/-])+", tex)):
+        code = re.sub(r" *(&&|\|\||[!=<>]=|[<>]) *", r" \1 ", code)
+        # A short comparison such as "last != 128" belongs on one line.
+        code = re.sub(r" ([!=<>]=|[<>]) (?=\d+\b)", r"~\1~", code)
+        return r"\texttt{" + code.replace("&", r"\&").replace("_", r"\_") + "}"
+
+    # An infix remainder on its own or on the RHS is not a percentage suffix.
+    lhs, equals, rhs = tex.rpartition("=")
+    if re.fullmatch(r"\s*\w+\s+\\%\s+\w+\s*", rhs):
+        return lhs + equals + rhs.replace(r"\%", r"\mathbin{\texttt{\%}}")
+    return tex
 
 
 def format_math(markdown, image):

@@ -28,7 +28,7 @@ Guidance for agents and contributors working in this repo.
   - Each index entry spans three `<br>`-separated lines: the italic index path, the bold `F_*` name, then the equation image. The italics also keep a path such as `5. State …` from parsing as an ordered list.
   - Index math is the complete first `$$...$$` line, rendered as an image. Do not truncate TeX or fall back to source text for long equations; the image renderer wraps them to a phone-friendly width.
   - Render equations in the registry, prose, and appendix as local PNG images, not GitHub-specific math markup (GitHub Mobile displays that markup literally). Preserve TeX in image alternative text and literal code examples unchanged.
-  - Image filenames hash TeX and display mode. Regenerate and commit the assets with the document; prune only obsolete generated image filenames. The renderer must reject invalid TeX and equations exceeding its 300px layout, not silently emit errors or clipped images.
+  - Image filenames hash TeX and display mode, including any differing typesetting TeX so restyled images get fresh URLs without changing their alternative text. Regenerate and commit the assets with the document; prune only obsolete generated image filenames. The renderer must reject invalid TeX and equations exceeding its 300px layout, not silently emit errors or clipped images.
   - Published image links use the raw GitHub CDN, avoiding `/raw` redirect failures for hundreds of image loads. Use `--image-base-url formula-images` for relative links in offline copies.
 
 ## Curating the lean/ spec-lock model
