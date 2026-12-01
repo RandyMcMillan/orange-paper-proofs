@@ -1,0 +1,41 @@
+name: Extract Orange Paper proofs
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # daily 06:00 UTC
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+    paths:
+      - 'extract_proofs.py'
+      - 'github/workflows/extract.yml'
+      - '.github/workflows/extract.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch Orange Paper spec
+        run: curl -fsSL --retry 3 -o PROTOCOL.md https://raw.githubusercontent.com/BTCDecoded/blvm-spec/main/PROTOCOL.md
+
+      - name: Run extraction
+        run: python3 extract_proofs.py --source PROTOCOL.md --output bitcoin-consensus-mathematical-proofs.md
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- bitcoin-consensus-mathematical-proofs.md; then
+            git add bitcoin-consensus-mathematical-proofs.md
+            git commit -m "chore: refresh extracted proofs from BTCDecoded/blvm-spec@main"
+            git push
+            echo "committed refreshed extraction"
+          else
+            echo "extraction unchanged; nothing to commit"
+          fi
