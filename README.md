@@ -31,5 +31,5 @@ No dependencies beyond the Python 3 standard library.
 ## Output
 
 - `bitcoin-consensus-mathematical-proofs.md` — all extracted statements verbatim, grouped by spec section, with an index noting which statements carry explicit proofs in the source.
-- `FORMULAS.md` — the discrete-math obligations (`F_*` registry) that `blvm-spec-lock` verifies against the Rust implementation (Z3) and that the `lean/` model proves as theorems.
+- `FORMULAS.md` — the discrete-math obligations (`F_*` registry) that `blvm-spec-lock` verifies against the Rust implementation (Z3) and that the `lean/` model proves as theorems. GitHub renders the full equations as display math. Index previews longer than 70 characters are shown as truncated source; the full equations appear in the corresponding sections below.
 - `lean/SpecLock/` — Lean 4 theorems locking spec sentences (e.g. Theorems 6.2.1–6.2.3, 7.1) with no sorry/axioms.

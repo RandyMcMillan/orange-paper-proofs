@@ -2,8 +2,8 @@
 """Extract all F_* formula blocks from the Orange Paper spec (PROTOCOL.md)
 plus the VERIFIED_FORMULAS.md sidecar into FORMULAS.md.
 
-Mirrors the conventions of extract_proofs.py: verbatim capture, index first,
-blocks grouped by spec section. Usage:
+Captures the source blocks, then formats their math for GitHub Markdown.
+The index comes first, with blocks grouped by spec section. Usage:
 
     python3 extract_formulas.py --source PROTOCOL.md --sidecar VERIFIED_FORMULAS.md --output FORMULAS.md
 """
@@ -20,11 +20,18 @@ SIDECAR_API = "https://api.github.com/repos/BTCDecoded/blvm-spec/contents/VERIFI
 
 FORMULA_START = re.compile(r"^\*\*Formula\*\*\s*\(\*\*([^*]+)\*\*\)")
 HEADING = re.compile(r"^(#{1,6})\s+(.*\S)\s*$")
+DISPLAY_MATH = re.compile(r"^\$\$(.+)\$\$[ \t]*$")
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+INLINE_TOKEN = re.compile(
+    r"(?P<ticks>`+).*?(?P=ticks)"                       # literal code span
+    r"|\$`[^`]+`\$"                                     # already protected math
+    r"|(?<![\\$])\$(?![\s$])(?P<tex>(?:\\.|[^\\$`])+?)(?<!\s)\$(?!\$)"
+)
 TRUNC = 70
 
 HEADER = """# Discrete Math Formulas (F_* Registry) — The Orange Paper
 
-All `F_*` formula blocks extracted verbatim from [`BTCDecoded/blvm-spec`](https://github.com/BTCDecoded/blvm-spec): `PROTOCOL.md` (**{count} behavioral formulas**, grouped by spec section) plus the [`VERIFIED_FORMULAS.md`](https://github.com/BTCDecoded/blvm-spec/blob/main/VERIFIED_FORMULAS.md) sidecar (type-level tautologies kept out of the paper proper).
+All `F_*` formula blocks extracted from [`BTCDecoded/blvm-spec`](https://github.com/BTCDecoded/blvm-spec): `PROTOCOL.md` (**{count} behavioral formulas**, grouped by spec section) plus the [`VERIFIED_FORMULAS.md`](https://github.com/BTCDecoded/blvm-spec/blob/main/VERIFIED_FORMULAS.md) sidecar (type-level tautologies kept out of the paper proper).
 
 These are the discrete-math obligations that `blvm-spec-lock` verifies against the Rust implementation (Z3) and that the [`lean/`](lean/) model proves as theorems."""
 
@@ -59,7 +66,7 @@ def terminates(line):
 
 def first_display_math(block_lines):
     for line in block_lines:
-        m = re.match(r"^\$\$(.*)\$\$\s*$", line)
+        m = DISPLAY_MATH.fullmatch(line)
         if m:
             return m.group(1)
     return ""
@@ -110,11 +117,47 @@ def extract(text):
     return entries
 
 
+def display_tex(tex):
+    # The spec also uses Rust-style predicates: && is not TeX alignment,
+    # and bare snake_case words are identifiers, not one-letter subscripts.
+    tex = re.sub(r"(?<!\\)&&", r"\\&\\&", tex)
+    return re.sub(r"(?<![\\\w])[a-zA-Z][a-zA-Z0-9]+(?:_[a-zA-Z][a-zA-Z0-9]+)+\b",
+                  lambda m: m[0].replace("_", r"\_"), tex)
+
+
+def github_math(markdown):
+    out = []
+    fence = None
+    lines = markdown.split("\n")
+    for i, line in enumerate(lines):
+        marker = FENCE.match(line)
+        if fence:
+            if marker and marker[1].startswith(fence) and not marker[2].strip():
+                fence = None
+        elif marker:
+            fence = marker[1]
+        elif m := DISPLAY_MATH.fullmatch(line):
+            if out and out[-1].strip():
+                out.append("")
+            out.extend(("```math", display_tex(m[1]), "```"))
+            if i + 1 < len(lines) and lines[i + 1].strip():
+                out.append("")
+            continue
+        else:
+            line = INLINE_TOKEN.sub(
+                lambda m: f"$`{m['tex']}`$" if m["tex"] else m[0], line)
+        out.append(line)
+    return "\n".join(out)
+
+
 def index_line(name, path, block):
     math = first_display_math(block.split("\n"))
+    label = f"- **{name}** ({path})"
+    if not math:
+        return label
     if len(math) > TRUNC:
-        math = math[:TRUNC] + " …"
-    return f"- **{name}** ({path}) — `{math}`"
+        return f"{label} — `{math[:TRUNC]} …`"
+    return f"{label} — $`{display_tex(math)}`$"
 
 
 def render(entries, sidecar_text):
@@ -126,7 +169,7 @@ def render(entries, sidecar_text):
     blocks = []
     prev_group = None
     for name, path, italic, group, block in entries:
-        body = f"*{italic}*\n\n{block}"
+        body = f"*{italic}*\n\n{github_math(block)}"
         if group != prev_group:
             blocks.append(f"## {group}")
         blocks.append(body)
@@ -146,7 +189,7 @@ def render(entries, sidecar_text):
         sidecar_body = "\n".join(sidecar_lines[1:]).lstrip("\n")
     else:
         sidecar_body = sidecar_text.strip("\n")
-    out.append("---\n\n## Appendix: VERIFIED_FORMULAS.md (type-level tautology sidecar)\n\n" + sidecar_body.rstrip("\n"))
+    out.append("---\n\n## Appendix: VERIFIED_FORMULAS.md (type-level tautology sidecar)\n\n" + github_math(sidecar_body.rstrip("\n")))
 
     return "\n\n".join(part.rstrip("\n") for part in out) + "\n\n"
 

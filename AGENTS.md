@@ -23,7 +23,8 @@ Guidance for agents and contributors working in this repo.
   - Formula blocks start at `**Formula** (**F_*...**)` and terminate on: any heading, the next Formula block, blockquote (`> `), code fences, or any anchored bold line `**...**` (≤60 chars). `---` lines do NOT terminate.
   - Index path = last two levels of the full heading stack (including the level-1 document title). Italic path = heading levels ≥ 3 (falls back to the index path).
   - Blocks are grouped under the spec's level-2 headings; the `## {heading}` line is emitted only when the level-2 heading changes, otherwise blocks are separated by `---`.
-  - Index math is the first `$$...$$` line truncated at exactly 70 chars + ` …`.
+  - Index math is the first `$$...$$` line. Render complete previews as GitHub inline math; if over 70 characters, show the first 70 + ` …` as literal code rather than parsing incomplete TeX.
+  - Render standalone `$$...$$` lines as fenced `math` blocks in both the registry and appendix. Use GitHub's backtick-protected inline math in prose so Markdown does not consume TeX escapes.
 
 ## Curating the lean/ spec-lock model
 
