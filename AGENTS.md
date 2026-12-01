@@ -9,6 +9,7 @@ Guidance for agents and contributors working in this repo.
 - `render_formula_images.mjs` — renders extracted TeX locally with MathJax and Sharp into generated `formula-images/` PNGs.
 - `lean/SpecLock/` — hand-curated Lean 4 spec-lock model. Not machine-extractable; CI verifies it builds.
 - `.github/workflows/extract.yml` — the CI workflow.
+- `.github/workflows/pages.yml` — builds `FORMULAS.md` as the Pages home page; `pages/` contains only its layout and configuration. PRs build without deploying.
 
 ## Regenerating outputs (automation rules)
 

@@ -38,6 +38,18 @@ locally as PNG images; no external equation-rendering service is used.
 
 Run the formatting regressions with `python3 -m unittest -v test_extract_formulas`.
 
+## GitHub Pages
+
+The [Pages workflow](.github/workflows/pages.yml) publishes `FORMULAS.md` as the
+[site home page](https://randymcmillan.github.io/orange-paper-proofs/), with bundled
+formula images and light/dark styling. `pages/` holds only the Jekyll configuration
+and layout; edit the extractor, not a second copy of the formulas.
+
+Pull requests build and verify the site without deploying. Changes on `master`,
+manual dispatches on `master`, and successful extraction runs on `master` deploy
+through the `github-pages` environment. In repository **Settings > Pages**, set
+the source to **GitHub Actions**.
+
 ## Output
 
 - `bitcoin-consensus-mathematical-proofs.md` — all extracted statements verbatim, grouped by spec section, with an index noting which statements carry explicit proofs in the source.

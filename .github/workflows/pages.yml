@@ -1,0 +1,113 @@
+name: Publish formulas to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'FORMULAS.md'
+      - 'formula-images/**'
+      - 'pages/**'
+      - 'extract_formulas.py'
+      - '.github/workflows/pages.yml'
+  pull_request:
+    paths:
+      - 'FORMULAS.md'
+      - 'formula-images/**'
+      - 'pages/**'
+      - 'extract_formulas.py'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+  # GITHUB_TOKEN refresh commits do not trigger another push workflow.
+  workflow_run:
+    workflows: ['Extract Orange Paper proofs and formulas']
+    types: [completed]
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare the formula home page
+        env:
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import shutil
+          from extract_formulas import IMAGE_BASE
+
+          shutil.copytree("pages", "_pages")
+          shutil.copytree("formula-images", "_pages/formula-images")
+          content = Path("FORMULAS.md").read_text()
+          content = content.replace(IMAGE_BASE + "/", "formula-images/")
+          content = content.replace("](lean/)", f"]({os.environ['REPOSITORY_URL']}/tree/master/lean/)")
+          Path("_pages/index.md").write_text("---\nlayout: default\n---\n\n{% raw %}\n" + content + "{% endraw %}\n")
+          PY
+
+      - name: Build the site
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./_pages
+          destination: ./_site
+
+      - name: Verify published formula images
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class Images(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.images = []
+                  self.sources = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "img":
+                      self.images.append(dict(attrs))
+                  elif tag == "source":
+                      self.sources.append(dict(attrs))
+
+          original, published = Images(), Images()
+          original.feed(Path("FORMULAS.md").read_text())
+          published.feed(Path("_site/index.html").read_text())
+          assert original.images, "No formulas found in source"
+          assert [i["alt"] for i in original.images] == [i["alt"] for i in published.images]
+          assert len(published.images) == len(published.sources)
+          for image, source in zip(published.images, published.sources):
+              assert source["media"] == "(prefers-color-scheme: dark)"
+              for url in (image["src"], source["srcset"]):
+                  assert url.startswith("formula-images/") and (Path("_site") / url).is_file(), url
+          print(f"Published all {len(published.images)} formulas with local light/dark images.")
+          PY
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        with:
+          path: ./_site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
