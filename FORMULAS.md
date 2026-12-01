@@ -1,10 +1,4 @@
-# Discrete Math Formulas (F_* Registry) — The Orange Paper
-
-All `F_*` formula blocks extracted from [`BTCDecoded/blvm-spec`](https://github.com/BTCDecoded/blvm-spec): `PROTOCOL.md` (**125 behavioral formulas**, grouped by spec section) plus the [`VERIFIED_FORMULAS.md`](https://github.com/BTCDecoded/blvm-spec/blob/main/VERIFIED_FORMULAS.md) sidecar (type-level tautologies kept out of the paper proper).
-
-These are the discrete-math obligations that `blvm-spec-lock` verifies against the Rust implementation (Z3) and that the [`lean/`](lean/) model proves as theorems.
-
-Equations are generated images so they also display in Markdown viewers without math support, including GitHub Mobile. Their TeX source is retained in each image's alternative text.
+# Formulas
 
 ## Index of Formulas
 
@@ -1894,4 +1888,14 @@ no negative value is representable.
 **Formula** (**F_TapscriptSigOpNonNeg**):
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/1b554c9d43a7dc21dec4d9571016d19d1fc6c4703899f3f213e799613cbdf88b-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/1b554c9d43a7dc21dec4d9571016d19d1fc6c4703899f3f213e799613cbdf88b-light.png" alt="result \geq 0" width="76" height="18" align="middle"></picture>
+
+---
+
+## About this registry
+
+All `F_*` formula blocks extracted from [`BTCDecoded/blvm-spec`](https://github.com/BTCDecoded/blvm-spec): `PROTOCOL.md` (**125 behavioral formulas**, grouped by spec section) plus the [`VERIFIED_FORMULAS.md`](https://github.com/BTCDecoded/blvm-spec/blob/main/VERIFIED_FORMULAS.md) sidecar (type-level tautologies kept out of the paper proper).
+
+These are the discrete-math obligations that `blvm-spec-lock` verifies against the Rust implementation (Z3) and that the [`lean/`](lean/) model proves as theorems.
+
+Equations are generated images so they also display in Markdown viewers without math support, including GitHub Mobile. Their TeX source is retained in each image's alternative text.
 

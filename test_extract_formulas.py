@@ -58,6 +58,11 @@ $$result \in \{\text{true}, \text{false}\}$$
             self.assertIn("**Formula** (**F_Check**):\n\n<picture>", doc)
             self.assertIn("; compare `script_sig_len > 0`.", doc)
             self.assertIn("**Shared body**:\n\n<picture>", doc)
+            self.assertEqual(doc.splitlines()[2], "## Index of Formulas")
+            self.assertEqual(doc.splitlines()[0], "# Formulas")
+            appendix, footer = doc.split("\n## About this registry\n")
+            self.assertIn("**Shared body**:", appendix)
+            self.assertIn("**1 behavioral formulas**", footer)
 
     def test_inline_escapes_and_code_examples(self):
         source = r"""odd-$k$, $\text{min\_height}$ and `$x$`; already $`t_0`$.
