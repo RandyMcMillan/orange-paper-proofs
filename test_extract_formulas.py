@@ -13,10 +13,13 @@ class ImageParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.images = []
+        self.sources = []
 
     def handle_starttag(self, tag, attrs):
         if tag == "img":
             self.images.append(dict(attrs))
+        elif tag == "source":
+            self.sources.append(dict(attrs))
 
 
 class FormulaFormattingTests(unittest.TestCase):
@@ -40,19 +43,21 @@ $$result \in \{\text{true}, \text{false}\}$$
             self.assertEqual([image["alt"] for image in parser.images],
                              [tex, tex, r"seq \mathbin{\&} 1",
                               r"result \in \{\text{true}, \text{false}\}"])
-            for image in parser.images:
-                data = (Path(tmp) / image["src"]).read_bytes()
-                self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
-                self.assertEqual(struct.unpack(">II", data[16:24]),
-                                 (int(image["width"]) * 3, int(image["height"]) * 3))
+            for image, source in zip(parser.images, parser.sources, strict=True):
+                self.assertEqual(source["media"], "(prefers-color-scheme: dark)")
+                for src in (image["src"], source["srcset"]):
+                    data = (Path(tmp) / src).read_bytes()
+                    self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+                    self.assertEqual(struct.unpack(">II", data[16:24]),
+                                     (int(image["width"]) * 3, int(image["height"]) * 3))
                 self.assertLessEqual(int(image["width"]), 304)
             self.assertNotIn("$", doc)
             self.assertNotIn("```math", doc)
             self.assertNotIn("@@FORMULA:", doc)
-            self.assertIn("- *5. Scripts*<br>\n  **F_Check**<br>\n  <img ", doc)
-            self.assertIn("**Formula** (**F_Check**):\n\n<img ", doc)
+            self.assertIn("- *5. Scripts*<br>\n  **F_Check**<br>\n  <picture>", doc)
+            self.assertIn("**Formula** (**F_Check**):\n\n<picture>", doc)
             self.assertIn("; compare `script_sig_len > 0`.", doc)
-            self.assertIn("**Shared body**:\n\n<img ", doc)
+            self.assertIn("**Shared body**:\n\n<picture>", doc)
 
     def test_inline_escapes_and_code_examples(self):
         source = r"""odd-$k$, $\text{min\_height}$ and `$x$`; already $`t_0`$.
@@ -99,12 +104,13 @@ $$not math$$
             doc = images.write(template, output)
             assets = Path(tmp) / "formula-images"
             before = {file.name: file.read_bytes() for file in assets.iterdir()}
-            stale = assets / ("0" * 64 + ".png")
-            stale.write_bytes(b"obsolete generated image")
+            stale = [assets / ("0" * 64 + suffix) for suffix in (".png", "-light.png", "-dark.png")]
+            for file in stale:
+                file.write_bytes(b"obsolete generated image")
             unrelated = assets / "unrelated.png"
             unrelated.write_bytes(b"do not delete")
             self.assertEqual(images.write(template, output), doc)
-            self.assertFalse(stale.exists())
+            self.assertFalse(any(file.exists() for file in stale))
             self.assertEqual(unrelated.read_bytes(), b"do not delete")
             for name, content in before.items():
                 self.assertEqual((assets / name).read_bytes(), content)
@@ -125,7 +131,7 @@ $$not math$$
             )
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("Undefined control sequence", result.stderr)
-            self.assertFalse((Path(tmp) / "bad.png").exists())
+            self.assertEqual(list(Path(tmp).glob("*.png")), [])
 
     def test_text_mode_escapes_render_as_underscores(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -138,8 +144,8 @@ $$not math$$
                 text=True, capture_output=True, check=True,
             )
             print("\n==== \\text{min\\_height} must not show a literal backslash ====")
-            self.assertEqual((Path(tmp) / "text.png").read_bytes(),
-                             (Path(tmp) / "math.png").read_bytes())
+            self.assertEqual((Path(tmp) / "text-light.png").read_bytes(),
+                             (Path(tmp) / "math-light.png").read_bytes())
 
     def test_cdn_links_keep_generated_assets_local(self):
         images = FormulaImages(IMAGE_BASE + "/")
@@ -148,5 +154,20 @@ $$not math$$
             doc = images.write(template, Path(tmp) / "FORMULAS.md")
             parser = ImageParser()
             parser.feed(doc)
-            asset, = (Path(tmp) / "formula-images").glob("*.png")
-            self.assertEqual(parser.images[0]["src"], f"{IMAGE_BASE}/{asset.name}")
+            assets = Path(tmp) / "formula-images"
+            ink = {}
+            masks = []
+            for theme, url in (("light", parser.images[0]["src"]), ("dark", parser.sources[0]["srcset"])):
+                asset, = assets.glob(f"*-{theme}.png")
+                self.assertEqual(url, f"{IMAGE_BASE}/{asset.name}")
+                rgba = subprocess.check_output(["node", "-e",
+                    "require('sharp')(process.argv[1]).ensureAlpha().raw().toBuffer()"
+                    ".then(data => process.stdout.write(data))", str(asset)])
+                mask = rgba[3::4]
+                self.assertEqual(mask[0], 0, "padding must be transparent")
+                i = 4 * mask.index(255)
+                self.assertEqual(len(set(rgba[i:i + 3])), 1, "ink must be neutral gray")
+                ink[theme] = rgba[i]
+                masks.append(mask)
+            self.assertEqual(masks[0], masks[1], "switching themes must not change the glyphs")
+            self.assertLess(ink["light"], ink["dark"])
