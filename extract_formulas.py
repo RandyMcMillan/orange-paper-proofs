@@ -34,7 +34,11 @@ INLINE_TOKEN = re.compile(
     r"|(?<![\\$])\$(?![\s$])(?P<tex>(?:\\.|[^\\$`])+?)(?<!\s)\$(?!\$)"
 )
 
-HEADER = """# Discrete Math Formulas (F_* Registry) — The Orange Paper
+TITLE = "# Discrete Math Formulas (F_* Registry) — The Orange Paper"
+
+FOOTER = """---
+
+## About this registry
 
 All `F_*` formula blocks extracted from [`BTCDecoded/blvm-spec`](https://github.com/BTCDecoded/blvm-spec): `PROTOCOL.md` (**{count} behavioral formulas**, grouped by spec section) plus the [`VERIFIED_FORMULAS.md`](https://github.com/BTCDecoded/blvm-spec/blob/main/VERIFIED_FORMULAS.md) sidecar (type-level tautologies kept out of the paper proper).
 
@@ -229,8 +233,7 @@ def index_line(name, path, block, image):
 
 
 def render(entries, sidecar_text, image):
-    out = []
-    out.append(HEADER.format(count=len(entries)))
+    out = [TITLE]
     out.append("## Index of Formulas\n\n" + "\n".join(
         index_line(name, path, block, image) for name, path, _, _, block in entries))
 
@@ -258,6 +261,7 @@ def render(entries, sidecar_text, image):
     else:
         sidecar_body = sidecar_text.strip("\n")
     out.append("---\n\n## Appendix: VERIFIED_FORMULAS.md (type-level tautology sidecar)\n\n" + format_math(sidecar_body.rstrip("\n"), image))
+    out.append(FOOTER.format(count=len(entries)))
 
     return "\n\n".join(part.rstrip("\n") for part in out) + "\n\n"
 
