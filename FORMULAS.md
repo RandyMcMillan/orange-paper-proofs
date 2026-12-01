@@ -8,131 +8,381 @@ Equations are generated images so they also display in Markdown viewers without 
 
 ## Index of Formulas
 
-- **F_NoDuplicateInputs** (5. State Transition Functions › 5.1 Transaction Validation) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
-- **F_InputSumWithinMaxMoney** (5. State Transition Functions › 5.1 Transaction Validation) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
-- **F_FindAndDelete** (5.1 Transaction Validation › 5.1.1 Transaction Sighash Calculation) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/0dc1145f87a2b61555aa3d7f1f9498e35fa87f14170658c69b467f86d8452665.png" alt="\text{FindAndDelete}(script, \text{SerializePush}(sig)) == \text{RemoveExactPush}(script, \text{SerializePush}(sig))" width="258" height="59" align="middle">
-- **F_SighashBase** (5.1 Transaction Validation › 5.1.1 Transaction Sighash Calculation) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/ef55a20cf98ac332ef07c08675cc836c7a9a31ba3f62ed802a6b1f9e3d1ab211.png" alt="\forall byte: \text{SighashBase}(byte) = byte \% 32" width="262" height="20" align="middle">
-- **F_CheckMultisigCountsPubkeys** (5. State Transition Functions › 5.2 Script Execution) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
-- **F_FalseResultEmpty** (5. State Transition Functions › 5.2 Script Execution) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
-- **F_SigopCountPushOpcode** (5.2 Script Execution › 5.2.2 Signature Operation Counting) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/03c0994c9054f193490d0765f28f80456004179bd05df3fde162ba04ee96eb29.png" alt="(op \leq 96) == result" width="146" height="20" align="middle">
-- **F_MinimalIfEmptyTrue** (5.2 Script Execution › 5.2.4 Conditional Opcode Execution) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_MinimalIfLongFalse** (5.2 Script Execution › 5.2.4 Conditional Opcode Execution) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_HeaderTimestampAfterMtp** (5.3 Block Validation › 5.3.1 Header Validation) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/f8b8c7dc9bda4b484ec597a51402976fb468ba44510179f745b2be8d511cb4da.png" alt="(timestamp &gt; mtp) == result" width="218" height="20" align="middle">
-- **F_HeaderVersionFloor** (5.3 Block Validation › 5.3.1 Header Validation) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/784b5d96f99d93957683c3e0e087bd996754527a6f994b90695eab770e6f2442.png" alt="result = 1" width="76" height="16" align="middle">
-- **F_HeaderBitsFloor** (5.3 Block Validation › 5.3.1 Header Validation) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/3dca5dc3e5a01b265a973f002d3062e44a7568f60f1f45d1e3da0ec465987efb.png" alt="result = 0" width="76" height="16" align="middle">
-- **F_BIP30DuplicateRejected** (5.4 BIP Validation Rules › 5.4.1 BIP30: Duplicate Coinbase Prevention) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
-- **F_Bip30RepeatRetiresPriorOutputs** (5.4 BIP Validation Rules › 5.4.1 BIP30: Duplicate Coinbase Prevention) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
-- **F_BIP34PreActivationPass** (5.4 BIP Validation Rules › 5.4.2 BIP34: Block Height in Coinbase) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d6a10f89048b9552fa70fd178c9b9042d59fb379befa80f8f2d5a485a8a59426.png" alt="result == 1" width="88" height="16" align="middle">
-- **F_BIP34SmallHeightOpcode** (5.4 BIP Validation Rules › 5.4.2 BIP34: Block Height in Coinbase) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/0f09a152d14d8a34b910fdde25fb78046a9e917e2b800b59e5b94773c1dd8b65.png" alt="result == 80 + height" width="161" height="19" align="middle">
-- **F_BIP34HeightZero** (5.4 BIP Validation Rules › 5.4.2 BIP34: Block Height in Coinbase) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
-- **F_BIP34HeightSeventeen** (5.4 BIP Validation Rules › 5.4.2 BIP34: Block Height in Coinbase) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d6a10f89048b9552fa70fd178c9b9042d59fb379befa80f8f2d5a485a8a59426.png" alt="result == 1" width="88" height="16" align="middle">
-- **F_BIP66ActivationBelow** (5.4 BIP Validation Rules › 5.4.3 BIP66: Strict DER Signature Validation) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d6a10f89048b9552fa70fd178c9b9042d59fb379befa80f8f2d5a485a8a59426.png" alt="result == 1" width="88" height="16" align="middle">
-- **F_BIP66ActivationAt** (5.4 BIP Validation Rules › 5.4.3 BIP66: Strict DER Signature Validation) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/802358f9e3ebd93101dd19a23d316b7b0f913e98180785376a4c3b20e16ba219.png" alt="result == strict\_der" width="147" height="18" align="middle">
-- **F_StrictDERSoundness** (5.4 BIP Validation Rules › 5.4.3 BIP66: Strict DER Signature Validation) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
-- **F_NonDerAbortsScript** (5.4 BIP Validation Rules › 5.4.3 BIP66: Strict DER Signature Validation) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
-- **F_BIP90PreActivationPass** (5.4 BIP Validation Rules › 5.4.4 BIP90: Block Version Enforcement) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d6a10f89048b9552fa70fd178c9b9042d59fb379befa80f8f2d5a485a8a59426.png" alt="result == 1" width="88" height="16" align="middle">
-- **F_BIP147PreActivationPass** (5.4 BIP Validation Rules › 5.4.5 BIP147: NULLDUMMY Enforcement) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d6a10f89048b9552fa70fd178c9b9042d59fb379befa80f8f2d5a485a8a59426.png" alt="result == 1" width="88" height="16" align="middle">
-- **F_CtvTestnet4Inactive** (5.4 BIP Validation Rules › 5.4.6 BIP119: OP_CHECKTEMPLATEVERIFY (CTV)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/7309a60b30d54e41cc8992ae0ce6377e0cf6768e06bda53c2461af7031ebb90f.png" alt="(height &gt;= 0) == result" width="179" height="20" align="middle">
-- **F_BIP65Passes** (5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_BIP65PassesTimestamp** (5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_BIP65PassesZeroZero** (5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_BIP65RejectsTypeMismatch** (5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_BIP65RejectsTypeMismatchReverse** (5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_BIP65RejectsValueTooLow** (5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_BIP65RejectsTimestampValueTooLow** (5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_DecodeLocktimeNegativeZero** (5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
-- **F_DecodeLocktimeNegativeOne** (5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/6811250a9908dd3cc28937e09b42797de6920dde4a1d3be2cb7066eb3a01c82d.png" alt="result == -1" width="101" height="17" align="middle">
-- **F_CltvRejectsNegative** (5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_CltvRejectsAboveU32** (5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_CSFSZeroPubkeyInvalid** (5.4 BIP Validation Rules › 5.4.8 BIP348: OP_CHECKSIGFROMSTACK (CSFS)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_CSFSUnknownPubkeyValid** (5.4 BIP Validation Rules › 5.4.8 BIP348: OP_CHECKSIGFROMSTACK (CSFS)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_CSFSEmptySigValid** (5.4 BIP Validation Rules › 5.4.8 BIP348: OP_CHECKSIGFROMSTACK (CSFS)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_CsfsTestnet4Inactive** (5.4 BIP Validation Rules › 5.4.8 BIP348: OP_CHECKSIGFROMSTACK (CSFS)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/7309a60b30d54e41cc8992ae0ce6377e0cf6768e06bda53c2461af7031ebb90f.png" alt="(height &gt;= 0) == result" width="179" height="20" align="middle">
-- **F_Bip54SignalBit** (5.4 BIP Validation Rules › 5.4.9 BIP54: Consensus Cleanup) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/e397deb68dddbe3b23fd34d7616d04dc4a6255a2e96db72d3d319a6ba6b08421.png" alt="result == 15" width="96" height="16" align="middle">
-- **F_Bip54StartTimeZero** (5.4 BIP Validation Rules › 5.4.9 BIP54: Consensus Cleanup) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
-- **F_BIP54ActivationThreshold** (5.4 BIP Validation Rules › 5.4.9 BIP54: Consensus Cleanup) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/516a4ae300e29ea5e14dc78d813451bc85986a7a6f5b84060c0af84b7ea154cc.png" alt="result == \text{true}" width="109" height="16" align="middle">
-- **F_Bip54CoinbaseLocktime** (5.4 BIP Validation Rules › 5.4.9 BIP54: Consensus Cleanup) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/ba3a763001e7fba639ee5424ef58375318ad27fb670e01c29485dfc58d35f8c9.png" alt="result == height - 1" width="153" height="19" align="middle">
-- **F_Bip54CoinbaseSequence** (5.4 BIP Validation Rules › 5.4.9 BIP54: Consensus Cleanup) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/c9cc2c18c7106287d7f6cc860c91b6b1ae9ec69bb6b011201e0e3815ce3113b8.png" alt="(sequence != 4294967295) == result" width="261" height="20" align="middle">
-- **F_SequenceLockTimeMask** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a00f31d501ef9bb3171153c16948309002557bf3bc2eccd4dd3185a519a45022.png" alt="result &lt;= 65535" width="120" height="16" align="middle">
-- **F_SequenceTypeTimeWhenBit22Set** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_SequenceTypeHeightWhenBit22Clear** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_SequenceDisabledWhenBit31Set** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_SequenceEnabledWhenBit31Clear** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_EvalSeqLocksDisabled** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_EvalSeqLocksHeightNotMet** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/3dca5dc3e5a01b265a973f002d3062e44a7568f60f1f45d1e3da0ec465987efb.png" alt="result = 0" width="76" height="16" align="middle">
-- **F_EvalSeqLocksHeightMet** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_EvalSeqLocksTimeNotMet** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/3dca5dc3e5a01b265a973f002d3062e44a7568f60f1f45d1e3da0ec465987efb.png" alt="result = 0" width="76" height="16" align="middle">
-- **F_EvalSeqLocksTimeMet** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_EvalSeqLocksBothMet** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_SequenceTimeEncoding** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/dba9a45caac94775d5a5299fe79b9d529a49ddc6b92bcb2614e8167d021a6619.png" alt="result \leq 33553920" width="132" height="18" align="middle">
-- **F_SequenceLockHeightAdd** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/4a4bc1ab46e23a7ae8821461a59d2e602d9a073468ce83801d2dc798fa8e5a5c.png" alt="result \geq -1" width="88" height="18" align="middle">
-- **F_MtpIndex** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/66ddd7187641bd6f02e11d0ef153b30cd21d36f74d2d353b1d4a1a178b7ec1b1.png" alt="result == t1" width="94" height="16" align="middle">
-- **F_MtpIndexN4** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/bd2b157987be7b79947f42953a8ca9e5968fa287a7e502325a7eb082665a3595.png" alt="result == t2" width="94" height="16" align="middle">
-- **F_MtpIndexN11** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/1b9c368a0e8d48ef0bdaa63b98b201c24628d187464be33910fcd7eaf13f651c.png" alt="result == t5" width="94" height="16" align="middle">
-- **F_CsvVersionBelowTwoFails** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_RelativeLockUnsignedVersion** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/e1367263a3dfe7965d020643ec5c33e422d473a217cc4aad517e779bc32abe34.png" alt="result == (version \geq 2)" width="175" height="20" align="middle">
-- **F_CsvDisableBitSkipsVersion** (5. State Transition Functions › 5.5 Sequence Locks (BIP68)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_SubsidyZeroAfter64** (6. Economic Model › 6.1 Block Subsidy) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/1b31a45f7cbcf3d28eb62e23be18369f4940eb069ca7a92d8e88c9029918c302.png" alt="\text{result} = 0" width="73" height="16" align="middle">
-- **F_SubsidyZeroAfter33** (6. Economic Model › 6.1 Block Subsidy) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/1b31a45f7cbcf3d28eb62e23be18369f4940eb069ca7a92d8e88c9029918c302.png" alt="\text{result} = 0" width="73" height="16" align="middle">
-- **F_SubsidyPiecewise** (6. Economic Model › 6.1 Block Subsidy) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/2c884b4d44567c8a1bb8ca68ebcff8a4d4695923ab1a9fa9ba143c7c686ea68a.png" alt="result \geq 0 \land result \leq INITIAL\_SUBSIDY" width="177" height="40" align="middle">
-- **F_SubsidyFloorHalf** (6. Economic Model › 6.1 Block Subsidy) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/1b31a45f7cbcf3d28eb62e23be18369f4940eb069ca7a92d8e88c9029918c302.png" alt="\text{result} = 0" width="73" height="16" align="middle">
-- **F_TotalSupplyNonNeg** (6. Economic Model › 6.2 Total Supply) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
-- **F_TotalSupplyMonoStep** (6. Economic Model › 6.2 Total Supply) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/802693cf6c932422735a0cbac640efae6955136148f461f9d6e9b32a17c6f724.png" alt="result \geq supply" width="113" height="19" align="middle">
-- **F_TotalSupplyBound** (6. Economic Model › 6.2 Total Supply) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/5df28d3fc05a658eb0bdd093ae5dc8fa16795f7d0667dc63c6a34d283efa3bb0.png" alt="result \leq \text{MAX\_MONEY}" width="174" height="18" align="middle">
-- **F_TotalSupplyExact** (6. Economic Model › 6.2 Total Supply) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/575d1882746c870c042a7a522c98d6b28d8ca68ef92377507dcb9dd6246dcb3e.png" alt="result == 2099999997690000" width="208" height="16" align="middle">
-- **F_IssuedSupplyBelowCap** (6. Economic Model › 6.2 Total Supply) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/206c63d3437d46e1be5ae4a2d07f8a0298a5fc4185ad1ba57f7e6a10f38cfea6.png" alt="result \leq MAX\_MONEY" width="183" height="18" align="middle">
-- **F_FeeNonNeg** (6. Economic Model › 6.5 Fee Market) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
-- **F_ExpandTargetDomain** (7. Proof of Work › 7.1 Difficulty Adjustment) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/3be5d0b9fca430590906fc9907f20bffdce4f062fe33ff17a6282933fbbfeb4b.png" alt="\text{requires}(bits &gt; 0)" width="127" height="20" align="middle">
-- **F_ExpandTargetZeroMantissa** (7. Proof of Work › 7.1 Difficulty Adjustment) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/3dca5dc3e5a01b265a973f002d3062e44a7568f60f1f45d1e3da0ec465987efb.png" alt="result = 0" width="76" height="16" align="middle">
-- **F_ExpandTargetNonZeroMantissa** (7. Proof of Work › 7.1 Difficulty Adjustment) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/e513683c058ff061aa9a7d224d0ed01f048ff3d930d51950dbe196a7c2c7cee8.png" alt="result \neq 0" width="76" height="20" align="middle">
-- **F_ExpandTargetExponent** (7. Proof of Work › 7.1 Difficulty Adjustment) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/0fd391fe4366ee5471edd48749eabdc525d51fd93a70b9606a99c6b055efad9f.png" alt="result \leq 255" width="92" height="18" align="middle">
-- **F_RetargetIntervalCount** (7. Proof of Work › 7.1 Difficulty Adjustment) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/2646ee765040a95b7698d4991ce007d9a864d7416305bce6ac6e4a464f3b2e07.png" alt="result == 2015" width="112" height="16" align="middle">
-- **F_NextWorkClamped** (7. Proof of Work › 7.1 Difficulty Adjustment) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/888784309f2c61a39f5d6ffede76bed46744dcbf92e24d50cefd1f40a041c96a.png" alt="result &gt; 0 \land result \leq 486604799" width="229" height="18" align="middle">
-- **F_Bip94BitsFromFirst** (7. Proof of Work › 7.1 Difficulty Adjustment) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/c0c7026f96180240a8a02db8e6fb0c062877df14655f01402f0bd61727af9b99.png" alt="result == first\_bits" width="146" height="19" align="middle">
-- **F_Bip94BitsFromLast** (7. Proof of Work › 7.1 Difficulty Adjustment) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/0b09a7e68a13afc28c5ed8cd2d9e362f61af48441ae0ac819a235e46e82ed8b0.png" alt="result == last\_bits" width="138" height="18" align="middle">
-- **F_Bip94Timewarp** (7. Proof of Work › 7.1 Difficulty Adjustment) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/c685af646aae06ae31a4775e76211976e7ba82a41a38edefdbc47f4431f30e8b.png" alt="(timestamp + 600 &gt;= parent\_time) == result" width="256" height="40" align="middle">
-- **F_Bip94TimewarpOffBoundary** (7. Proof of Work › 7.1 Difficulty Adjustment) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_OffBoundaryParentBits** (7. Proof of Work › 7.1 Difficulty Adjustment) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/7dc38c1d13ece2dd73c86617b959a214e93c58776b52b9d0790b23dcef7a1a51.png" alt="result == parent\_bits" width="158" height="19" align="middle">
-- **F_HeaderBitsMatchRequired** (7. Proof of Work › 7.1 Difficulty Adjustment) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/0c2c44b76f30c3285dd9f38b03c77ac95b763d85307cd5ce0318207fa022acbe.png" alt="(header\_bits == required\_bits) == result" width="220" height="40" align="middle">
-- **F_ProofNegativeCompactRejected** (7. Proof of Work › 7.2 Block Validation) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_ProofEqualHashAccepted** (7. Proof of Work › 7.2 Block Validation) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_MerkleMutationRejected** (8.4 Merkle Tree Security › 8.4.1 ComputeMerkleRoot) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
-- **F_WeightEquiv** (11.1 Segregated Witness (SegWit) › 11.1.1 Weight and Size Calculations) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/0fe975a57e626d1d05e5bb34a39c80ce206c7306dcb54ddd08dfaeebaa3d8c09.png" alt="result == 4 * base + wit" width="176" height="17" align="middle">
-- **F_StrippedSizeCountsScripts** (11.1 Segregated Witness (SegWit) › 11.1.1 Weight and Size Calculations) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/ba8d8cae4f0019b0a2fea8ec2513065540dd064de3005fa21a31d3a96afcc4c2.png" alt="result \geq script\_sig + script\_pubkey" width="248" height="19" align="middle">
-- **F_WeightToVSizeFloor** (11.1 Segregated Witness (SegWit) › 11.1.1 Weight and Size Calculations) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a2ac8b287657c6412153d2a5af63d3bba315fcc5643c5f8effce5c2cacd452c1.png" alt="result \geq weight / 4" width="131" height="20" align="middle">
-- **F_WeightToVSizeCeiling** (11.1 Segregated Witness (SegWit) › 11.1.1 Weight and Size Calculations) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/caf9157fb580d6113107b54ee4f42ea2c676cb6897bc91b68911e39a26324f9d.png" alt="result \leq weight / 4 + 1" width="158" height="20" align="middle">
-- **F_WitnessEmptyByLength** (11.1 Segregated Witness (SegWit) › 11.1.2 Witness Structure Validation) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_WitnessStackNullByLength** (11.1 Segregated Witness (SegWit) › 11.1.2 Witness Structure Validation) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/267f1e300b5c4bf056b16d2d260bb925bafc2abb11a438242f6b4152c7a25c51.png" alt="(len == 0) == result" width="156" height="20" align="middle">
-- **F_WitnessProgramLength20Valid** (11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_WitnessProgramLength32Valid** (11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_WitnessProgramLengthInvalid** (11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_WitnessVersionRejected** (11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_WitnessVersionAccepted** (11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_WitnessPayloadByte** (11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/8be3a56e8d90bfad6c54cda67187e9d886df67c4fac91ae56cc6aa95a47be471.png" alt="result == (byte * (byte - 128) != 0)" width="253" height="20" align="middle">
-- **F_WitnessPayloadEmpty** (11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/3dca5dc3e5a01b265a973f002d3062e44a7568f60f1f45d1e3da0ec465987efb.png" alt="result = 0" width="76" height="16" align="middle">
-- **F_CastToBoolSummary** (11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d4112e1de6fc49af748f54eec3a93257bfd64e80e4f8f02c618e35ebdf1ee529.png" alt="result == (len &gt;= 1 \&amp;\&amp; (prefix\_nonzero != 0 || (last != 0 \&amp;\&amp; last != 128)))" width="248" height="59" align="middle">
-- **F_UpgradableProgramShape** (11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/697f73f76a54536cf1be71223bf277568d8d5c52fea0561f858a5580bc95dc08.png" alt="result == (script\_sig\_len == 0 \&amp;\&amp; witness\_flag != 0 \&amp;\&amp; discourage == 0 \&amp;\&amp; len &gt;= 1 \&amp;\&amp; (prefix\_nonzero != 0 || (last != 0 \&amp;\&amp; last != 128)))" width="225" height="97" align="middle">
-- **F_WitnessCommitmentShape** (11.1 Segregated Witness (SegWit) › 11.1.5 Witness Commitment Validation) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/8032c895c0de8c5b78383a60c6ff0676826d037ccafa3e4feeaeedc6ee3fb2d5.png" alt="result == ((has\_commitment == 0 \&amp;\&amp; any\_witness == 0) || (has\_commitment != 0 \&amp;\&amp; reserved\_len == 32 \&amp;\&amp; stored == implied\_hash(root, nonce)))" width="261" height="97" align="middle">
-- **F_NestedRedeemPushCanonical** (11.1 Segregated Witness (SegWit) › 11.1.8 Nested SegWit (P2WSH-in-P2SH, P2WPKH-in-P2SH)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_P2shUnknownWitnessSucceeds** (11.1 Segregated Witness (SegWit) › 11.1.8 Nested SegWit (P2WSH-in-P2SH, P2WPKH-in-P2SH)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
-- **F_TaprootActivationMainnet** (11. Advanced Features › 11.2 Taproot) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/4a04ac1b051cbf2c11f9f96bbe4df26a9aeb5214ebbe5c05063f7d351b4f3f41.png" alt="result == 709632" width="128" height="16" align="middle">
-- **F_TaprootActivationTestnet** (11. Advanced Features › 11.2 Taproot) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/2a6f0df9c2253ef171a5fbbfaa89a873dd860f6edeb3aa4cc0112a5f895bfbde.png" alt="result == 2011968" width="136" height="16" align="middle">
-- **F_TaprootActivationRegtest** (11. Advanced Features › 11.2 Taproot) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
-- **F_TaprootOutputScriptLengthInvalid** (11.2 Taproot › 11.2.1 Taproot Script Validation) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_TaprootSighashSingleMissingOutput** (11.2 Taproot › 11.2.6 Taproot Signature Hash) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_TapscriptSighashSingleMissingOutput** (11.2 Taproot › 11.2.7 Tapscript Signature Hash (BIP 342)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_TapscriptTruncatedPushNotSuccess** (11.2 Taproot › 11.2.8 Tapscript Opcodes and SigOp Counting (BIP 342)) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
-- **F_OutputSumBounded** (13.3 Engineering Invariants › 13.3.1 Integer Arithmetic Overflow/Underflow) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
-- **F_FeeArithmeticNonNeg** (13.3 Engineering Invariants › 13.3.1 Integer Arithmetic Overflow/Underflow) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
-- **F_FeeArithmeticBounded** (13.3 Engineering Invariants › 13.3.1 Integer Arithmetic Overflow/Underflow) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/75bc8add00fd96e6f67e83464170be3241f21afc431bd3eab8c566052cfdb1e5.png" alt="result \leq total\_in" width="121" height="18" align="middle">
-- **F_CoinbaseScriptSigMin** (13.3 Engineering Invariants › 13.3.3 Resource Limit Enforcement) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
-- **F_CoinbaseScriptSigMax** (13.3 Engineering Invariants › 13.3.3 Resource Limit Enforcement) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
-- **F_StackSizeSafe** (13.3 Engineering Invariants › 13.3.3 Resource Limit Enforcement) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
-- **F_StackCombinedSafe** (13.3 Engineering Invariants › 13.3.3 Resource Limit Enforcement) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
-- **F_StackCombinedFail** (13.3 Engineering Invariants › 13.3.3 Resource Limit Enforcement) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
-- **F_LocktimeTypeIsHeight** (13.3 Engineering Invariants › 13.3.5 Integration Proofs) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
-- **F_LocktimeTypeIsTimestamp** (13.3 Engineering Invariants › 13.3.5 Integration Proofs) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
-- **F_SpecLockWitness** (13.3 Engineering Invariants › 13.3.6 Spec-lock Formula Anchor Witness) — <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d6fd0a77ccda538c8b14742e0c72d86680e9992dceac88ebcc490b0352a308fa.png" alt="true" width="34" height="15" align="middle">
+- *5. State Transition Functions › 5.1 Transaction Validation*<br>
+  **F_NoDuplicateInputs**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
+- *5. State Transition Functions › 5.1 Transaction Validation*<br>
+  **F_InputSumWithinMaxMoney**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
+- *5.1 Transaction Validation › 5.1.1 Transaction Sighash Calculation*<br>
+  **F_FindAndDelete**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/0dc1145f87a2b61555aa3d7f1f9498e35fa87f14170658c69b467f86d8452665.png" alt="\text{FindAndDelete}(script, \text{SerializePush}(sig)) == \text{RemoveExactPush}(script, \text{SerializePush}(sig))" width="258" height="59" align="middle">
+- *5.1 Transaction Validation › 5.1.1 Transaction Sighash Calculation*<br>
+  **F_SighashBase**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/ef55a20cf98ac332ef07c08675cc836c7a9a31ba3f62ed802a6b1f9e3d1ab211.png" alt="\forall byte: \text{SighashBase}(byte) = byte \% 32" width="262" height="20" align="middle">
+- *5. State Transition Functions › 5.2 Script Execution*<br>
+  **F_CheckMultisigCountsPubkeys**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
+- *5. State Transition Functions › 5.2 Script Execution*<br>
+  **F_FalseResultEmpty**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
+- *5.2 Script Execution › 5.2.2 Signature Operation Counting*<br>
+  **F_SigopCountPushOpcode**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/03c0994c9054f193490d0765f28f80456004179bd05df3fde162ba04ee96eb29.png" alt="(op \leq 96) == result" width="146" height="20" align="middle">
+- *5.2 Script Execution › 5.2.4 Conditional Opcode Execution*<br>
+  **F_MinimalIfEmptyTrue**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *5.2 Script Execution › 5.2.4 Conditional Opcode Execution*<br>
+  **F_MinimalIfLongFalse**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *5.3 Block Validation › 5.3.1 Header Validation*<br>
+  **F_HeaderTimestampAfterMtp**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/f8b8c7dc9bda4b484ec597a51402976fb468ba44510179f745b2be8d511cb4da.png" alt="(timestamp &gt; mtp) == result" width="218" height="20" align="middle">
+- *5.3 Block Validation › 5.3.1 Header Validation*<br>
+  **F_HeaderVersionFloor**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/784b5d96f99d93957683c3e0e087bd996754527a6f994b90695eab770e6f2442.png" alt="result = 1" width="76" height="16" align="middle">
+- *5.3 Block Validation › 5.3.1 Header Validation*<br>
+  **F_HeaderBitsFloor**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/3dca5dc3e5a01b265a973f002d3062e44a7568f60f1f45d1e3da0ec465987efb.png" alt="result = 0" width="76" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.1 BIP30: Duplicate Coinbase Prevention*<br>
+  **F_BIP30DuplicateRejected**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.1 BIP30: Duplicate Coinbase Prevention*<br>
+  **F_Bip30RepeatRetiresPriorOutputs**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.2 BIP34: Block Height in Coinbase*<br>
+  **F_BIP34PreActivationPass**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d6a10f89048b9552fa70fd178c9b9042d59fb379befa80f8f2d5a485a8a59426.png" alt="result == 1" width="88" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.2 BIP34: Block Height in Coinbase*<br>
+  **F_BIP34SmallHeightOpcode**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/0f09a152d14d8a34b910fdde25fb78046a9e917e2b800b59e5b94773c1dd8b65.png" alt="result == 80 + height" width="161" height="19" align="middle">
+- *5.4 BIP Validation Rules › 5.4.2 BIP34: Block Height in Coinbase*<br>
+  **F_BIP34HeightZero**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.2 BIP34: Block Height in Coinbase*<br>
+  **F_BIP34HeightSeventeen**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d6a10f89048b9552fa70fd178c9b9042d59fb379befa80f8f2d5a485a8a59426.png" alt="result == 1" width="88" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.3 BIP66: Strict DER Signature Validation*<br>
+  **F_BIP66ActivationBelow**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d6a10f89048b9552fa70fd178c9b9042d59fb379befa80f8f2d5a485a8a59426.png" alt="result == 1" width="88" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.3 BIP66: Strict DER Signature Validation*<br>
+  **F_BIP66ActivationAt**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/802358f9e3ebd93101dd19a23d316b7b0f913e98180785376a4c3b20e16ba219.png" alt="result == strict\_der" width="147" height="18" align="middle">
+- *5.4 BIP Validation Rules › 5.4.3 BIP66: Strict DER Signature Validation*<br>
+  **F_StrictDERSoundness**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.3 BIP66: Strict DER Signature Validation*<br>
+  **F_NonDerAbortsScript**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.4 BIP90: Block Version Enforcement*<br>
+  **F_BIP90PreActivationPass**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d6a10f89048b9552fa70fd178c9b9042d59fb379befa80f8f2d5a485a8a59426.png" alt="result == 1" width="88" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.5 BIP147: NULLDUMMY Enforcement*<br>
+  **F_BIP147PreActivationPass**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d6a10f89048b9552fa70fd178c9b9042d59fb379befa80f8f2d5a485a8a59426.png" alt="result == 1" width="88" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.6 BIP119: OP_CHECKTEMPLATEVERIFY (CTV)*<br>
+  **F_CtvTestnet4Inactive**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/7309a60b30d54e41cc8992ae0ce6377e0cf6768e06bda53c2461af7031ebb90f.png" alt="(height &gt;= 0) == result" width="179" height="20" align="middle">
+- *5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)*<br>
+  **F_BIP65Passes**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)*<br>
+  **F_BIP65PassesTimestamp**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)*<br>
+  **F_BIP65PassesZeroZero**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)*<br>
+  **F_BIP65RejectsTypeMismatch**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)*<br>
+  **F_BIP65RejectsTypeMismatchReverse**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)*<br>
+  **F_BIP65RejectsValueTooLow**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)*<br>
+  **F_BIP65RejectsTimestampValueTooLow**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)*<br>
+  **F_DecodeLocktimeNegativeZero**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)*<br>
+  **F_DecodeLocktimeNegativeOne**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/6811250a9908dd3cc28937e09b42797de6920dde4a1d3be2cb7066eb3a01c82d.png" alt="result == -1" width="101" height="17" align="middle">
+- *5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)*<br>
+  **F_CltvRejectsNegative**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *5.4 BIP Validation Rules › 5.4.7 BIP65: OP_CHECKLOCKTIMEVERIFY (CLTV)*<br>
+  **F_CltvRejectsAboveU32**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *5.4 BIP Validation Rules › 5.4.8 BIP348: OP_CHECKSIGFROMSTACK (CSFS)*<br>
+  **F_CSFSZeroPubkeyInvalid**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *5.4 BIP Validation Rules › 5.4.8 BIP348: OP_CHECKSIGFROMSTACK (CSFS)*<br>
+  **F_CSFSUnknownPubkeyValid**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.8 BIP348: OP_CHECKSIGFROMSTACK (CSFS)*<br>
+  **F_CSFSEmptySigValid**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.8 BIP348: OP_CHECKSIGFROMSTACK (CSFS)*<br>
+  **F_CsfsTestnet4Inactive**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/7309a60b30d54e41cc8992ae0ce6377e0cf6768e06bda53c2461af7031ebb90f.png" alt="(height &gt;= 0) == result" width="179" height="20" align="middle">
+- *5.4 BIP Validation Rules › 5.4.9 BIP54: Consensus Cleanup*<br>
+  **F_Bip54SignalBit**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/e397deb68dddbe3b23fd34d7616d04dc4a6255a2e96db72d3d319a6ba6b08421.png" alt="result == 15" width="96" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.9 BIP54: Consensus Cleanup*<br>
+  **F_Bip54StartTimeZero**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.9 BIP54: Consensus Cleanup*<br>
+  **F_BIP54ActivationThreshold**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/516a4ae300e29ea5e14dc78d813451bc85986a7a6f5b84060c0af84b7ea154cc.png" alt="result == \text{true}" width="109" height="16" align="middle">
+- *5.4 BIP Validation Rules › 5.4.9 BIP54: Consensus Cleanup*<br>
+  **F_Bip54CoinbaseLocktime**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/ba3a763001e7fba639ee5424ef58375318ad27fb670e01c29485dfc58d35f8c9.png" alt="result == height - 1" width="153" height="19" align="middle">
+- *5.4 BIP Validation Rules › 5.4.9 BIP54: Consensus Cleanup*<br>
+  **F_Bip54CoinbaseSequence**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/c9cc2c18c7106287d7f6cc860c91b6b1ae9ec69bb6b011201e0e3815ce3113b8.png" alt="(sequence != 4294967295) == result" width="261" height="20" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_SequenceLockTimeMask**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a00f31d501ef9bb3171153c16948309002557bf3bc2eccd4dd3185a519a45022.png" alt="result &lt;= 65535" width="120" height="16" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_SequenceTypeTimeWhenBit22Set**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_SequenceTypeHeightWhenBit22Clear**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_SequenceDisabledWhenBit31Set**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_SequenceEnabledWhenBit31Clear**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_EvalSeqLocksDisabled**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_EvalSeqLocksHeightNotMet**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/3dca5dc3e5a01b265a973f002d3062e44a7568f60f1f45d1e3da0ec465987efb.png" alt="result = 0" width="76" height="16" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_EvalSeqLocksHeightMet**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_EvalSeqLocksTimeNotMet**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/3dca5dc3e5a01b265a973f002d3062e44a7568f60f1f45d1e3da0ec465987efb.png" alt="result = 0" width="76" height="16" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_EvalSeqLocksTimeMet**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_EvalSeqLocksBothMet**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_SequenceTimeEncoding**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/dba9a45caac94775d5a5299fe79b9d529a49ddc6b92bcb2614e8167d021a6619.png" alt="result \leq 33553920" width="132" height="18" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_SequenceLockHeightAdd**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/4a4bc1ab46e23a7ae8821461a59d2e602d9a073468ce83801d2dc798fa8e5a5c.png" alt="result \geq -1" width="88" height="18" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_MtpIndex**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/66ddd7187641bd6f02e11d0ef153b30cd21d36f74d2d353b1d4a1a178b7ec1b1.png" alt="result == t1" width="94" height="16" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_MtpIndexN4**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/bd2b157987be7b79947f42953a8ca9e5968fa287a7e502325a7eb082665a3595.png" alt="result == t2" width="94" height="16" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_MtpIndexN11**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/1b9c368a0e8d48ef0bdaa63b98b201c24628d187464be33910fcd7eaf13f651c.png" alt="result == t5" width="94" height="16" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_CsvVersionBelowTwoFails**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_RelativeLockUnsignedVersion**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/e1367263a3dfe7965d020643ec5c33e422d473a217cc4aad517e779bc32abe34.png" alt="result == (version \geq 2)" width="175" height="20" align="middle">
+- *5. State Transition Functions › 5.5 Sequence Locks (BIP68)*<br>
+  **F_CsvDisableBitSkipsVersion**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *6. Economic Model › 6.1 Block Subsidy*<br>
+  **F_SubsidyZeroAfter64**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/1b31a45f7cbcf3d28eb62e23be18369f4940eb069ca7a92d8e88c9029918c302.png" alt="\text{result} = 0" width="73" height="16" align="middle">
+- *6. Economic Model › 6.1 Block Subsidy*<br>
+  **F_SubsidyZeroAfter33**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/1b31a45f7cbcf3d28eb62e23be18369f4940eb069ca7a92d8e88c9029918c302.png" alt="\text{result} = 0" width="73" height="16" align="middle">
+- *6. Economic Model › 6.1 Block Subsidy*<br>
+  **F_SubsidyPiecewise**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/2c884b4d44567c8a1bb8ca68ebcff8a4d4695923ab1a9fa9ba143c7c686ea68a.png" alt="result \geq 0 \land result \leq INITIAL\_SUBSIDY" width="177" height="40" align="middle">
+- *6. Economic Model › 6.1 Block Subsidy*<br>
+  **F_SubsidyFloorHalf**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/1b31a45f7cbcf3d28eb62e23be18369f4940eb069ca7a92d8e88c9029918c302.png" alt="\text{result} = 0" width="73" height="16" align="middle">
+- *6. Economic Model › 6.2 Total Supply*<br>
+  **F_TotalSupplyNonNeg**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
+- *6. Economic Model › 6.2 Total Supply*<br>
+  **F_TotalSupplyMonoStep**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/802693cf6c932422735a0cbac640efae6955136148f461f9d6e9b32a17c6f724.png" alt="result \geq supply" width="113" height="19" align="middle">
+- *6. Economic Model › 6.2 Total Supply*<br>
+  **F_TotalSupplyBound**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/5df28d3fc05a658eb0bdd093ae5dc8fa16795f7d0667dc63c6a34d283efa3bb0.png" alt="result \leq \text{MAX\_MONEY}" width="174" height="18" align="middle">
+- *6. Economic Model › 6.2 Total Supply*<br>
+  **F_TotalSupplyExact**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/575d1882746c870c042a7a522c98d6b28d8ca68ef92377507dcb9dd6246dcb3e.png" alt="result == 2099999997690000" width="208" height="16" align="middle">
+- *6. Economic Model › 6.2 Total Supply*<br>
+  **F_IssuedSupplyBelowCap**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/206c63d3437d46e1be5ae4a2d07f8a0298a5fc4185ad1ba57f7e6a10f38cfea6.png" alt="result \leq MAX\_MONEY" width="183" height="18" align="middle">
+- *6. Economic Model › 6.5 Fee Market*<br>
+  **F_FeeNonNeg**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
+- *7. Proof of Work › 7.1 Difficulty Adjustment*<br>
+  **F_ExpandTargetDomain**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/3be5d0b9fca430590906fc9907f20bffdce4f062fe33ff17a6282933fbbfeb4b.png" alt="\text{requires}(bits &gt; 0)" width="127" height="20" align="middle">
+- *7. Proof of Work › 7.1 Difficulty Adjustment*<br>
+  **F_ExpandTargetZeroMantissa**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/3dca5dc3e5a01b265a973f002d3062e44a7568f60f1f45d1e3da0ec465987efb.png" alt="result = 0" width="76" height="16" align="middle">
+- *7. Proof of Work › 7.1 Difficulty Adjustment*<br>
+  **F_ExpandTargetNonZeroMantissa**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/e513683c058ff061aa9a7d224d0ed01f048ff3d930d51950dbe196a7c2c7cee8.png" alt="result \neq 0" width="76" height="20" align="middle">
+- *7. Proof of Work › 7.1 Difficulty Adjustment*<br>
+  **F_ExpandTargetExponent**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/0fd391fe4366ee5471edd48749eabdc525d51fd93a70b9606a99c6b055efad9f.png" alt="result \leq 255" width="92" height="18" align="middle">
+- *7. Proof of Work › 7.1 Difficulty Adjustment*<br>
+  **F_RetargetIntervalCount**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/2646ee765040a95b7698d4991ce007d9a864d7416305bce6ac6e4a464f3b2e07.png" alt="result == 2015" width="112" height="16" align="middle">
+- *7. Proof of Work › 7.1 Difficulty Adjustment*<br>
+  **F_NextWorkClamped**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/888784309f2c61a39f5d6ffede76bed46744dcbf92e24d50cefd1f40a041c96a.png" alt="result &gt; 0 \land result \leq 486604799" width="229" height="18" align="middle">
+- *7. Proof of Work › 7.1 Difficulty Adjustment*<br>
+  **F_Bip94BitsFromFirst**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/c0c7026f96180240a8a02db8e6fb0c062877df14655f01402f0bd61727af9b99.png" alt="result == first\_bits" width="146" height="19" align="middle">
+- *7. Proof of Work › 7.1 Difficulty Adjustment*<br>
+  **F_Bip94BitsFromLast**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/0b09a7e68a13afc28c5ed8cd2d9e362f61af48441ae0ac819a235e46e82ed8b0.png" alt="result == last\_bits" width="138" height="18" align="middle">
+- *7. Proof of Work › 7.1 Difficulty Adjustment*<br>
+  **F_Bip94Timewarp**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/c685af646aae06ae31a4775e76211976e7ba82a41a38edefdbc47f4431f30e8b.png" alt="(timestamp + 600 &gt;= parent\_time) == result" width="256" height="40" align="middle">
+- *7. Proof of Work › 7.1 Difficulty Adjustment*<br>
+  **F_Bip94TimewarpOffBoundary**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *7. Proof of Work › 7.1 Difficulty Adjustment*<br>
+  **F_OffBoundaryParentBits**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/7dc38c1d13ece2dd73c86617b959a214e93c58776b52b9d0790b23dcef7a1a51.png" alt="result == parent\_bits" width="158" height="19" align="middle">
+- *7. Proof of Work › 7.1 Difficulty Adjustment*<br>
+  **F_HeaderBitsMatchRequired**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/0c2c44b76f30c3285dd9f38b03c77ac95b763d85307cd5ce0318207fa022acbe.png" alt="(header\_bits == required\_bits) == result" width="220" height="40" align="middle">
+- *7. Proof of Work › 7.2 Block Validation*<br>
+  **F_ProofNegativeCompactRejected**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *7. Proof of Work › 7.2 Block Validation*<br>
+  **F_ProofEqualHashAccepted**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *8.4 Merkle Tree Security › 8.4.1 ComputeMerkleRoot*<br>
+  **F_MerkleMutationRejected**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
+- *11.1 Segregated Witness (SegWit) › 11.1.1 Weight and Size Calculations*<br>
+  **F_WeightEquiv**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/0fe975a57e626d1d05e5bb34a39c80ce206c7306dcb54ddd08dfaeebaa3d8c09.png" alt="result == 4 * base + wit" width="176" height="17" align="middle">
+- *11.1 Segregated Witness (SegWit) › 11.1.1 Weight and Size Calculations*<br>
+  **F_StrippedSizeCountsScripts**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/ba8d8cae4f0019b0a2fea8ec2513065540dd064de3005fa21a31d3a96afcc4c2.png" alt="result \geq script\_sig + script\_pubkey" width="248" height="19" align="middle">
+- *11.1 Segregated Witness (SegWit) › 11.1.1 Weight and Size Calculations*<br>
+  **F_WeightToVSizeFloor**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a2ac8b287657c6412153d2a5af63d3bba315fcc5643c5f8effce5c2cacd452c1.png" alt="result \geq weight / 4" width="131" height="20" align="middle">
+- *11.1 Segregated Witness (SegWit) › 11.1.1 Weight and Size Calculations*<br>
+  **F_WeightToVSizeCeiling**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/caf9157fb580d6113107b54ee4f42ea2c676cb6897bc91b68911e39a26324f9d.png" alt="result \leq weight / 4 + 1" width="158" height="20" align="middle">
+- *11.1 Segregated Witness (SegWit) › 11.1.2 Witness Structure Validation*<br>
+  **F_WitnessEmptyByLength**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *11.1 Segregated Witness (SegWit) › 11.1.2 Witness Structure Validation*<br>
+  **F_WitnessStackNullByLength**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/267f1e300b5c4bf056b16d2d260bb925bafc2abb11a438242f6b4152c7a25c51.png" alt="(len == 0) == result" width="156" height="20" align="middle">
+- *11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction*<br>
+  **F_WitnessProgramLength20Valid**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction*<br>
+  **F_WitnessProgramLength32Valid**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction*<br>
+  **F_WitnessProgramLengthInvalid**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction*<br>
+  **F_WitnessVersionRejected**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction*<br>
+  **F_WitnessVersionAccepted**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction*<br>
+  **F_WitnessPayloadByte**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/8be3a56e8d90bfad6c54cda67187e9d886df67c4fac91ae56cc6aa95a47be471.png" alt="result == (byte * (byte - 128) != 0)" width="253" height="20" align="middle">
+- *11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction*<br>
+  **F_WitnessPayloadEmpty**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/3dca5dc3e5a01b265a973f002d3062e44a7568f60f1f45d1e3da0ec465987efb.png" alt="result = 0" width="76" height="16" align="middle">
+- *11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction*<br>
+  **F_CastToBoolSummary**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d4112e1de6fc49af748f54eec3a93257bfd64e80e4f8f02c618e35ebdf1ee529.png" alt="result == (len &gt;= 1 \&amp;\&amp; (prefix\_nonzero != 0 || (last != 0 \&amp;\&amp; last != 128)))" width="248" height="59" align="middle">
+- *11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction*<br>
+  **F_UpgradableProgramShape**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/697f73f76a54536cf1be71223bf277568d8d5c52fea0561f858a5580bc95dc08.png" alt="result == (script\_sig\_len == 0 \&amp;\&amp; witness\_flag != 0 \&amp;\&amp; discourage == 0 \&amp;\&amp; len &gt;= 1 \&amp;\&amp; (prefix\_nonzero != 0 || (last != 0 \&amp;\&amp; last != 128)))" width="225" height="97" align="middle">
+- *11.1 Segregated Witness (SegWit) › 11.1.5 Witness Commitment Validation*<br>
+  **F_WitnessCommitmentShape**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/8032c895c0de8c5b78383a60c6ff0676826d037ccafa3e4feeaeedc6ee3fb2d5.png" alt="result == ((has\_commitment == 0 \&amp;\&amp; any\_witness == 0) || (has\_commitment != 0 \&amp;\&amp; reserved\_len == 32 \&amp;\&amp; stored == implied\_hash(root, nonce)))" width="261" height="97" align="middle">
+- *11.1 Segregated Witness (SegWit) › 11.1.8 Nested SegWit (P2WSH-in-P2SH, P2WPKH-in-P2SH)*<br>
+  **F_NestedRedeemPushCanonical**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *11.1 Segregated Witness (SegWit) › 11.1.8 Nested SegWit (P2WSH-in-P2SH, P2WPKH-in-P2SH)*<br>
+  **F_P2shUnknownWitnessSucceeds**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e.png" alt="result == true" width="110" height="16" align="middle">
+- *11. Advanced Features › 11.2 Taproot*<br>
+  **F_TaprootActivationMainnet**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/4a04ac1b051cbf2c11f9f96bbe4df26a9aeb5214ebbe5c05063f7d351b4f3f41.png" alt="result == 709632" width="128" height="16" align="middle">
+- *11. Advanced Features › 11.2 Taproot*<br>
+  **F_TaprootActivationTestnet**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/2a6f0df9c2253ef171a5fbbfaa89a873dd860f6edeb3aa4cc0112a5f895bfbde.png" alt="result == 2011968" width="136" height="16" align="middle">
+- *11. Advanced Features › 11.2 Taproot*<br>
+  **F_TaprootActivationRegtest**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
+- *11.2 Taproot › 11.2.1 Taproot Script Validation*<br>
+  **F_TaprootOutputScriptLengthInvalid**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *11.2 Taproot › 11.2.6 Taproot Signature Hash*<br>
+  **F_TaprootSighashSingleMissingOutput**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *11.2 Taproot › 11.2.7 Tapscript Signature Hash (BIP 342)*<br>
+  **F_TapscriptSighashSingleMissingOutput**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *11.2 Taproot › 11.2.8 Tapscript Opcodes and SigOp Counting (BIP 342)*<br>
+  **F_TapscriptTruncatedPushNotSuccess**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3.png" alt="result == false" width="117" height="19" align="middle">
+- *13.3 Engineering Invariants › 13.3.1 Integer Arithmetic Overflow/Underflow*<br>
+  **F_OutputSumBounded**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a.png" alt="result == 0" width="88" height="16" align="middle">
+- *13.3 Engineering Invariants › 13.3.1 Integer Arithmetic Overflow/Underflow*<br>
+  **F_FeeArithmeticNonNeg**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
+- *13.3 Engineering Invariants › 13.3.1 Integer Arithmetic Overflow/Underflow*<br>
+  **F_FeeArithmeticBounded**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/75bc8add00fd96e6f67e83464170be3241f21afc431bd3eab8c566052cfdb1e5.png" alt="result \leq total\_in" width="121" height="18" align="middle">
+- *13.3 Engineering Invariants › 13.3.3 Resource Limit Enforcement*<br>
+  **F_CoinbaseScriptSigMin**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
+- *13.3 Engineering Invariants › 13.3.3 Resource Limit Enforcement*<br>
+  **F_CoinbaseScriptSigMax**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
+- *13.3 Engineering Invariants › 13.3.3 Resource Limit Enforcement*<br>
+  **F_StackSizeSafe**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
+- *13.3 Engineering Invariants › 13.3.3 Resource Limit Enforcement*<br>
+  **F_StackCombinedSafe**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
+- *13.3 Engineering Invariants › 13.3.3 Resource Limit Enforcement*<br>
+  **F_StackCombinedFail**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
+- *13.3 Engineering Invariants › 13.3.5 Integration Proofs*<br>
+  **F_LocktimeTypeIsHeight**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
+- *13.3 Engineering Invariants › 13.3.5 Integration Proofs*<br>
+  **F_LocktimeTypeIsTimestamp**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/324df66c464754bb37763194ed66c22c3b87d390ddbf97b591afe5a064c4dabf.png" alt="result \geq 0" width="76" height="18" align="middle">
+- *13.3 Engineering Invariants › 13.3.6 Spec-lock Formula Anchor Witness*<br>
+  **F_SpecLockWitness**<br>
+  <img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d6fd0a77ccda538c8b14742e0c72d86680e9992dceac88ebcc490b0352a308fa.png" alt="true" width="34" height="15" align="middle">
 
 ## 5. State Transition Functions
 

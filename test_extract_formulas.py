@@ -21,7 +21,7 @@ class ImageParser(HTMLParser):
 
 class FormulaFormattingTests(unittest.TestCase):
     def test_registry_index_body_and_sidecar(self):
-        source = r"""## Scripts
+        source = r"""## 5. Scripts
 **Formula** (**F_Check**):
 $$script_sig_len > 0 && t_1 < M_{max}$$
 The mask is $seq \mathbin{\&} 1$; compare `script_sig_len > 0`.
@@ -49,6 +49,7 @@ $$result \in \{\text{true}, \text{false}\}$$
             self.assertNotIn("$", doc)
             self.assertNotIn("```math", doc)
             self.assertNotIn("@@FORMULA:", doc)
+            self.assertIn("- *5. Scripts*<br>\n  **F_Check**<br>\n  <img ", doc)
             self.assertIn("**Formula** (**F_Check**):\n\n<img ", doc)
             self.assertIn("; compare `script_sig_len > 0`.", doc)
             self.assertIn("**Shared body**:\n\n<img ", doc)
