@@ -1,4 +1,4 @@
-name: Extract Orange Paper proofs
+name: Extract Orange Paper proofs and formulas
 
 on:
   schedule:
@@ -9,6 +9,8 @@ on:
       - master
     paths:
       - 'extract_proofs.py'
+      - 'extract_formulas.py'
+      - 'lean/**'
       - 'github/workflows/extract.yml'
       - '.github/workflows/extract.yml'
 
@@ -22,20 +24,47 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Fetch Orange Paper spec
-        run: curl -fsSL --retry 3 -o PROTOCOL.md https://raw.githubusercontent.com/BTCDecoded/blvm-spec/main/PROTOCOL.md
+        run: |
+          curl -fsSL --retry 3 -o PROTOCOL.md https://raw.githubusercontent.com/BTCDecoded/blvm-spec/main/PROTOCOL.md
+          curl -fsSL --retry 3 -o VERIFIED_FORMULAS.md https://raw.githubusercontent.com/BTCDecoded/blvm-spec/main/VERIFIED_FORMULAS.md
 
-      - name: Run extraction
+      - name: Extract proofs
         run: python3 extract_proofs.py --source PROTOCOL.md --output bitcoin-consensus-mathematical-proofs.md
+
+      - name: Extract formulas
+        run: python3 extract_formulas.py --source PROTOCOL.md --sidecar VERIFIED_FORMULAS.md --output FORMULAS.md
 
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- bitcoin-consensus-mathematical-proofs.md; then
-            git add bitcoin-consensus-mathematical-proofs.md
-            git commit -m "chore: refresh extracted proofs from BTCDecoded/blvm-spec@main"
+          if ! git diff --quiet -- bitcoin-consensus-mathematical-proofs.md FORMULAS.md; then
+            git add bitcoin-consensus-mathematical-proofs.md FORMULAS.md
+            git commit -m "chore: refresh extracted proofs and formulas from BTCDecoded/blvm-spec@main"
             git push
             echo "committed refreshed extraction"
           else
             echo "extraction unchanged; nothing to commit"
           fi
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain leanprover/lean4:v4.22.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build spec-lock model
+        run: cd lean && lake build
+
+      - name: Gate: no sorry/admit/axioms/opaque
+        run: |
+          if grep -rEn '\b(sorry|admit|native_decide|axiom|opaque|noncomputable)\b' lean/SpecLock lean/*.lean; then
+            echo "spec-lock gate failed: forbidden constructs found"
+            exit 1
+          fi
+          echo "spec-lock gate passed"
