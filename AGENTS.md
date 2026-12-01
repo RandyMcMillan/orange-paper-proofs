@@ -1,0 +1,53 @@
+# AGENTS.md — orange-paper-proofs
+
+Guidance for agents and contributors working in this repo.
+
+## Repository layout
+
+- `extract_proofs.py` — extracts every formal statement (Theorem/Lemma/Corollary/Proposition) + proof from `BTCDecoded/blvm-spec` `PROTOCOL.md` into `bitcoin-consensus-mathematical-proofs.md`.
+- `extract_formulas.py` — extracts the `F_*` formula registry (125 behavioral formulas, grouped by spec section, with index) plus the `VERIFIED_FORMULAS.md` sidecar appendix into `FORMULAS.md`.
+- `lean/SpecLock/` — hand-curated Lean 4 spec-lock model. Not machine-extractable; CI verifies it builds.
+- `github/workflows/extract.yml` — the CI workflow. It must live at `.github/workflows/extract.yml` to activate; it is committed under `github/` because the authoring token cannot write the dot path. Rename the folder after merge.
+
+## Regenerating outputs (automation rules)
+
+- Both markdown outputs are **generated files**. Never hand-edit them; change the extractors instead.
+- Regenerate with:
+  ```sh
+  python3 extract_proofs.py --source PROTOCOL.md --output bitcoin-consensus-mathematical-proofs.md
+  python3 extract_formulas.py --source PROTOCOL.md --sidecar VERIFIED_FORMULAS.md --output FORMULAS.md
+  ```
+  Omit `--source`/`--sidecar` to fetch upstream `BTCDecoded/blvm-spec@main` automatically.
+- **Byte-parity rule:** before committing, diff regenerated output against the committed file — it must be byte-identical for an unchanged upstream spec. If a diff appears, either upstream changed (commit the refresh) or you changed the extractor (fix the extractor until output matches the established format).
+- Extraction conventions you must preserve when editing the extractors:
+  - Formula blocks start at `**Formula** (**F_*...**)` and terminate on: any heading, the next Formula block, blockquote (`> `), code fences, or any anchored bold line `**...**` (≤60 chars). `---` lines do NOT terminate.
+  - Index path = last two levels of the full heading stack (including the level-1 document title). Italic path = heading levels ≥ 3 (falls back to the index path).
+  - Blocks are grouped under the spec's level-2 headings; the `## {heading}` line is emitted only when the level-2 heading changes, otherwise blocks are separated by `---`.
+  - Index math is the first `$$...$$` line truncated at exactly 70 chars + ` …`.
+
+## Curating the lean/ spec-lock model
+
+The `lean/` model is hand-curated: nothing generates it, and CI cannot check semantic drift — only that it builds.
+
+### How to add a new spec-lock theorem
+
+1. Find the sentence in `PROTOCOL.md` and its anchor (heading path, e.g. §6.2).
+2. Create or extend the matching `lean/SpecLock/<Topic>.lean`. Name the theorem after the spec statement, e.g. `theorem issuedSupplyBelowCap`.
+3. State it as a closed Lean proposition over the model types.
+4. Prove it with decision procedures where possible — `by decide`, `by omega`, `by simp` — matching existing style (`Supply.lean` locks Theorems 6.2.1–6.2.3 via `issued_supply_value := by decide`; `Chain.lean` locks Theorem 7.1 via `clampTime`).
+5. Tag it with `@[spec_lock "<file>#<anchor>"]` tying the theorem to its spec location.
+6. Verify locally: `cd lean && lake build` must pass with zero errors and zero `sorry` warnings.
+
+### Hard rules
+
+- Never commit `sorry`, `admit`, `native_decide`, `axiom`, `opaque`, or `noncomputable` — the CI grep gate fails the build on any of them.
+- Toolchain is pinned by `lean/lean-toolchain` (`leanprover/lean4:v4.22.0`). Don't bump it casually; bumping requires the CI `lean` job to still pass.
+- If upstream `PROTOCOL.md` changes a locked sentence, update the theorem and its `@[spec_lock]` anchor together. CI catches build breaks, not semantic drift — review locked sentences against the spec when refreshing extractions.
+
+## CI
+
+`extract.yml` runs daily 06:00 UTC, on dispatch, and on pushes to `master` touching the extractors, `lean/`, or the workflow:
+
+1. Fetches `PROTOCOL.md` + `VERIFIED_FORMULAS.md` from upstream.
+2. Regenerates both markdown outputs; commits either if changed.
+3. `lean` job: installs elan, `lake build`, and gates against `sorry|admit|native_decide|axiom|opaque|noncomputable`.
