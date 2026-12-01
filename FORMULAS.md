@@ -949,7 +949,7 @@ Off a difficulty boundary the required compact bits are the parent header's bits
 *7.1 Difficulty Adjustment*
 
 **Formula** (**F_HeaderBitsMatchRequired**):
-$$(header\_bits == required\_bits) == result$$
+$$(header_bits == required_bits) == result$$
 
 ---
 
@@ -993,7 +993,7 @@ are a different claim.
 *11.1 Segregated Witness (SegWit) › 11.1.1 Weight and Size Calculations*
 
 **Formula** (**F_StrippedSizeCountsScripts**):
-$$result \geq script\_sig + script\_pubkey$$
+$$result \geq script_sig + script_pubkey$$
 
 The stripped size counts every byte of `script_sig` and `script_pubkey`. A one-byte length placeholder with the script bytes omitted is not the stripped size, so a block of large scripts stays under the weight limit only when those bytes are actually absent.
 
@@ -1103,14 +1103,14 @@ An empty payload is not a true program.
 *11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction*
 
 **Formula** (**F_CastToBoolSummary**):
-$$result == (len >= 1 && (prefix\_nonzero != 0 || (last != 0 && last != 128)))$$
+$$result == (len >= 1 && (prefix_nonzero != 0 || (last != 0 && last != 128)))$$
 
 ---
 
 *11.1 Segregated Witness (SegWit) › 11.1.3 Witness Program Extraction*
 
 **Formula** (**F_UpgradableProgramShape**):
-$$result == (script\_sig\_len == 0 && witness\_flag != 0 && discourage == 0 && len >= 1 && (prefix\_nonzero != 0 || (last != 0 && last != 128)))$$
+$$result == (script_sig_len == 0 && witness_flag != 0 && discourage == 0 && len >= 1 && (prefix_nonzero != 0 || (last != 0 && last != 128)))$$
 
 The program accepts exactly when those gates are open and the payload summary is true.
 
@@ -1119,7 +1119,7 @@ The program accepts exactly when those gates are open and the payload summary is
 *11.1 Segregated Witness (SegWit) › 11.1.5 Witness Commitment Validation*
 
 **Formula** (**F_WitnessCommitmentShape**):
-$$result == ((has\_commitment == 0 && any\_witness == 0) || (has\_commitment != 0 && reserved\_len == 32 && stored == implied\_hash(root, nonce)))$$
+$$result == ((has_commitment == 0 && any_witness == 0) || (has_commitment != 0 && reserved_len == 32 && stored == implied_hash(root, nonce)))$$
 
 ---
 
