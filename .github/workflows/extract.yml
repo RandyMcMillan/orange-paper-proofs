@@ -60,7 +60,7 @@ jobs:
       - name: Build spec-lock model
         run: cd lean && lake build
 
-      - name: Gate: no sorry/admit/axioms/opaque
+      - name: "Gate: no sorry/admit/axioms/opaque"
         run: |
           if grep -rEn '\b(sorry|admit|native_decide|axiom|opaque|noncomputable)\b' lean/SpecLock lean/*.lean; then
             echo "spec-lock gate failed: forbidden constructs found"
