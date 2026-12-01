@@ -22,6 +22,7 @@ SPEC_RAW = "https://raw.githubusercontent.com/BTCDecoded/blvm-spec/main/PROTOCOL
 SPEC_API = "https://api.github.com/repos/BTCDecoded/blvm-spec/contents/PROTOCOL.md"
 SIDECAR_RAW = "https://raw.githubusercontent.com/BTCDecoded/blvm-spec/main/VERIFIED_FORMULAS.md"
 SIDECAR_API = "https://api.github.com/repos/BTCDecoded/blvm-spec/contents/VERIFIED_FORMULAS.md"
+IMAGE_BASE = "https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images"
 
 FORMULA_START = re.compile(r"^\*\*Formula\*\*\s*\(\*\*([^*]+)\*\*\)")
 HEADING = re.compile(r"^(#{1,6})\s+(.*\S)\s*$")
@@ -44,8 +45,9 @@ Equations are generated images so they also display in Markdown viewers without 
 
 
 class FormulaImages:
-    def __init__(self):
+    def __init__(self, image_base_url="formula-images"):
         self.equations = {}
+        self.image_base_url = image_base_url.rstrip("/")
 
     def __call__(self, tex, display):
         identifier = hashlib.sha256(
@@ -66,7 +68,8 @@ class FormulaImages:
         sizes = json.loads(result.stdout)
         for identifier, equation in self.equations.items():
             width, height = sizes[identifier]["width"], sizes[identifier]["height"]
-            image = (f'<img src="formula-images/{identifier}.png" '
+            source = html.escape(f"{self.image_base_url}/{identifier}.png", quote=True)
+            image = (f'<img src="{source}" '
                      f'alt="{html.escape(equation["tex"], quote=True)}" '
                      f'width="{width}" height="{height}" align="middle">')
             markdown = markdown.replace(f"@@FORMULA:{identifier}@@", image)
@@ -241,13 +244,15 @@ def main():
     ap.add_argument("--source", help="path to PROTOCOL.md (fetches upstream if omitted)")
     ap.add_argument("--sidecar", help="path to VERIFIED_FORMULAS.md (fetches upstream if omitted)")
     ap.add_argument("--output", default="FORMULAS.md")
+    ap.add_argument("--image-base-url", default=IMAGE_BASE,
+                    help="image URL prefix (default: GitHub raw CDN; use formula-images for offline copies)")
     args = ap.parse_args()
 
     source = open(args.source).read() if args.source else fetch([SPEC_RAW, SPEC_API])
     sidecar = open(args.sidecar).read() if args.sidecar else fetch([SIDECAR_RAW, SIDECAR_API])
 
     entries = extract(source)
-    images = FormulaImages()
+    images = FormulaImages(args.image_base_url)
     doc = images.write(render(entries, sidecar, images), args.output)
     with open(args.output, "w") as f:
         f.write(doc)

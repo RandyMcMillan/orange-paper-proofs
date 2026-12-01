@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import unittest
 
-from extract_formulas import FormulaImages, extract, format_math, index_line, render
+from extract_formulas import IMAGE_BASE, FormulaImages, extract, format_math, index_line, render
 
 
 class ImageParser(HTMLParser):
@@ -112,3 +112,13 @@ $$not math$$
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("Undefined control sequence", result.stderr)
             self.assertFalse((Path(tmp) / "bad.png").exists())
+
+    def test_cdn_links_keep_generated_assets_local(self):
+        images = FormulaImages(IMAGE_BASE + "/")
+        template = images("result == 0", True)
+        with tempfile.TemporaryDirectory() as tmp:
+            doc = images.write(template, Path(tmp) / "FORMULAS.md")
+            parser = ImageParser()
+            parser.feed(doc)
+            asset, = (Path(tmp) / "formula-images").glob("*.png")
+            self.assertEqual(parser.images[0]["src"], f"{IMAGE_BASE}/{asset.name}")

@@ -27,6 +27,9 @@ python3 extract_formulas.py
 # or from local copies
 python3 extract_proofs.py --source PROTOCOL.md --output out.md
 python3 extract_formulas.py --source PROTOCOL.md --sidecar VERIFIED_FORMULAS.md --output FORMULAS.md
+
+# use relative image links for an offline copy
+python3 extract_formulas.py --image-base-url formula-images --output offline/FORMULAS.md
 ```
 
 The proof extractor needs only Python 3. Formula extraction additionally needs
@@ -39,5 +42,5 @@ Run the formatting regressions with `python3 -m unittest -v test_extract_formula
 
 - `bitcoin-consensus-mathematical-proofs.md` — all extracted statements verbatim, grouped by spec section, with an index noting which statements carry explicit proofs in the source.
 - `FORMULAS.md` — the discrete-math obligations (`F_*` registry) that `blvm-spec-lock` verifies against the Rust implementation (Z3) and that the `lean/` model proves as theorems. Equations use repository-hosted images rather than viewer-specific math markup, including in prose and the appendix. Long equations wrap to a phone-friendly width, with high-resolution images on a white background for legibility in either theme. TeX remains available in image alternative text. Index previews longer than 70 characters remain truncated source; the full equations appear below.
-- `formula-images/` — generated, deduplicated equation PNGs. Keep this directory alongside `FORMULAS.md` when copying it; `--output` writes images next to the requested document. Do not edit the images by hand.
+- `formula-images/` — generated, deduplicated equation PNGs. `--output` writes images next to the requested document. Published links use GitHub's raw CDN directly to avoid hundreds of `/raw` redirects; use `--image-base-url formula-images` for relative links and keep the directory beside the document when copying it offline. Forks can supply their own CDN URL. Do not edit the images by hand.
 - `lean/SpecLock/` — Lean 4 theorems locking spec sentences (e.g. Theorems 6.2.1–6.2.3, 7.1) with no sorry/axioms.

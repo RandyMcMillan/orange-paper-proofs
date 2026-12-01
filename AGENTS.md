@@ -28,6 +28,7 @@ Guidance for agents and contributors working in this repo.
   - Index math is the first `$$...$$` line. Render complete previews as images; if over 70 characters, show the first 70 + ` …` as literal code rather than parsing incomplete TeX.
   - Render equations in the registry, prose, and appendix as local PNG images, not GitHub-specific math markup (GitHub Mobile displays that markup literally). Preserve TeX in image alternative text and literal code examples unchanged.
   - Image filenames hash TeX and display mode. Regenerate and commit the assets with the document; prune only obsolete generated image filenames. The renderer must reject invalid TeX and equations exceeding its 300px layout, not silently emit errors or clipped images.
+  - Published image links use the raw GitHub CDN, avoiding `/raw` redirect failures for hundreds of image loads. Use `--image-base-url formula-images` for relative links in offline copies.
 
 ## Curating the lean/ spec-lock model
 
