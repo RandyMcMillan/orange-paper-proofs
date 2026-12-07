@@ -6,7 +6,7 @@ Extracted from [thebitcoincommons.org/protocol.html](https://thebitcoincommons.o
 
 ## Index of Statements
 
-- **Theorem 5.1.1** (5.1 Transaction Validation › 5.1.1 Transaction Sighash Calculation) — (P2SH Redeem Script Sighash): For P2SH transactions, the sighash must use the …
+- **Theorem 5.1.1** (5.1 Transaction Validation › 5.1.1 Transaction Sighash Calculation) — (Executing script code): The sighash uses the script being run, from after the …
 - **Theorem 5.1.2** (5.1 Transaction Validation › 5.1.1 Transaction Sighash Calculation) — (Sighash byte 0x00): Sighash byte $0x00$ has ALL behavior at every height, and …
 - **Theorem 5.1.3** (5.1 Transaction Validation › 5.1.1 Transaction Sighash Calculation) — (FindAndDelete Sighash Requirement): For legacy scripts, FindAndDelete must be …
 - **Theorem 5.1.4** (5.1 Transaction Validation › 5.1.1 Transaction Sighash Calculation) — (CHECKMULTISIG Sighash Dispatch): OP_CHECKMULTISIG sighash depends on …
@@ -15,9 +15,9 @@ Extracted from [thebitcoincommons.org/protocol.html](https://thebitcoincommons.o
 - **Theorem 5.2.2** (5.2 Script Execution › 5.2.5 Script Verification Flags) — (Block script mask): Every transaction in a block is checked under the same …
 - **Theorem 5.3.2** (5.3 Block Validation › 5.3.2 Transaction Application Equivalence) — (ApplyTransaction Equivalence): The functions `apply_transaction` and …
 - **Corollary 5.3.2.1** (5.3 Block Validation › 5.3.2 Transaction Application Equivalence) — *(no explicit proof in source)* — Transaction application is deterministic and side-effect-free, regardless of …
-- **Theorem 5.4.1** (5.4 BIP Validation Rules › 5.4.1 BIP30: Duplicate Coinbase Prevention) — (BIP30 Uniqueness): Except for those two blocks, a coinbase whose transaction …
+- **Theorem 5.4.1** (5.4 BIP Validation Rules › 5.4.1 BIP30: Duplicate transaction ids) — (BIP30 Uniqueness): Except for those two blocks, a transaction whose id still …
 - **Theorem 5.4.2** (5.4 BIP Validation Rules › 5.4.2 BIP34: Block Height in Coinbase) — (BIP34 Height Consistency): BIP34 ensures that coinbase transactions encode the …
-- **Theorem 5.4.3** (5.4 BIP Validation Rules › 5.4.3 BIP66: Strict DER Signature Validation) — (BIP66 Strict DER Enforcement): BIP66 ensures all signatures after activation …
+- **Theorem 5.4.3** (5.4 BIP Validation Rules › 5.4.3 BIP66: Strict DER Signature Validation) — (BIP66 Strict DER Enforcement): A signature that is checked against a key after …
 - **Theorem 5.4.4** (5.4 BIP Validation Rules › 5.4.4 BIP90: Block Version Enforcement) — (BIP90 Version Enforcement): BIP90 ensures blocks use appropriate versions …
 - **Theorem 5.4.5** (5.4 BIP Validation Rules › 5.4.5 BIP147: NULLDUMMY Enforcement) — (BIP147 NULLDUMMY Enforcement): When `SCRIPT_VERIFY_NULLDUMMY` is set, the …
 - **Theorem 5.4.5.1** (5.4 BIP Validation Rules › 5.4.5 BIP147: NULLDUMMY Enforcement) — (OP_CHECKMULTISIG CScriptNum Requirement): OP_CHECKMULTISIG must use CScriptNum …
@@ -52,7 +52,7 @@ Extracted from [thebitcoincommons.org/protocol.html](https://thebitcoincommons.o
 - **Theorem 7.1.3** (7. Proof of Work › 7.1 Difficulty Adjustment) — (Halving-Difficulty Grand Cycle). The halving interval $H$ and
 - **Theorem 7.1.4** (7. Proof of Work › 7.1 Difficulty Adjustment) — (Retarget Convergence Target). Under constant hash rate,
 - **Theorem 7.2** (7. Proof of Work › 7.1 Difficulty Adjustment) — (Difficulty Convergence): Under constant hash rate, difficulty
-- **Theorem 8.1** (8. Security Properties › 8.1 Economic Security) — (UTXO Set Invariant): The UTXO set maintains the invariant that the sum of all …
+- **Theorem 8.1** (8. Security Properties › 8.1 Economic Security) — (Coins and issued supply): At height $h$ the sum of coin values is at most …
 - **Theorem 8.2** (8. Security Properties › 8.1 Economic Security) — (Issued Supply After Halving 33): The total supply is constant for all
 - **Theorem 8.3** (8. Security Properties › 8.3 Cryptographic Security) — (Signature Security): Assuming the [discrete logarithm …
 - **Theorem 8.4** (8. Security Properties › 8.3 Cryptographic Security) — (Script Execution Bounds): Script execution is bounded in time and space.
@@ -78,7 +78,7 @@ Extracted from [thebitcoincommons.org/protocol.html](https://thebitcoincommons.o
 - **Theorem 11.4.3** (11. Advanced Features › 11.4 UTXO Commitments) — (Commitment Verification): UTXO commitments can be verified without full UTXO …
 - **Theorem 13.3.2.1** (13.3 Engineering Invariants › 13.3.2 Serialization/Deserialization Correctness) — (Serialization Round-Trip Correctness): Serialization and deserialization are …
 - **Theorem 13.3.2.2** (13.3 Engineering Invariants › 13.3.2 Serialization/Deserialization Correctness) — (Serialization Determinism): Serialization is deterministic:
-- **Theorem 13.3.5.1** (13.3 Engineering Invariants › 13.3.5 Integration Proofs) — (BIP65/BIP112 Locktime Consistency): BIP65 (CLTV) and BIP112 (CSV) use shared …
+- **Theorem 13.3.5.1** (13.3 Engineering Invariants › 13.3.5 Integration Proofs) — (CLTV locktime type): The boundary at $500{,}000{,}000$ is the CLTV type rule. …
 - **Theorem 13.3.5.2** (13.3 Engineering Invariants › 13.3.5 Integration Proofs) — (Locktime/Script Integration): Locktime validation integrates correctly with …
 - **Theorem 13.3.5.3** (13.3 Engineering Invariants › 13.3.5 Integration Proofs) — (Economic/Block Integration): Economic rules integrate correctly with block …
 
@@ -86,9 +86,9 @@ Extracted from [thebitcoincommons.org/protocol.html](https://thebitcoincommons.o
 
 *5.1 Transaction Validation › 5.1.1 Transaction Sighash Calculation*
 
-**Theorem 5.1.1** (P2SH Redeem Script Sighash): For P2SH transactions, the sighash must use the redeem script instead of the scriptPubKey.
+**Theorem 5.1.1** (Executing script code): The sighash uses the script being run, from after the last executed $\text{OP\_CODESEPARATOR}$. A signature checked inside a scriptSig covers that scriptSig.
 
-*Proof*: By construction, P2SH scriptPubKeys contain only a hash of the redeem script. The actual script logic is in the redeem script, which must be used for sighash calculation to ensure signatures validate correctly. This is proven by the requirement that $\text{SighashScriptCode}$ returns the redeem script for P2SH transactions.
+*Proof*: $\text{BaseScriptCode}$ is that subscript. $\text{SighashScriptCode}$ is the same subscript. Unexecuted conditional branches do not move the start.
 
 ---
 
@@ -114,11 +114,11 @@ $$\forall tx \in \mathcal{TX}, i \in \mathbb{N}, sig \in \mathbb{S}, sv = \text{
 
 **Theorem 5.1.4** (CHECKMULTISIG Sighash Dispatch): OP_CHECKMULTISIG sighash depends on SigVersion.
 
-$$\forall sv = \text{WitnessV0}: \text{CHECKMULTISIG sighash} = \text{ComputeWitnessSignatureHash}(tx, i, witnessScript, amount, type)$$
+$$\forall sv = \text{WitnessV0}: \text{CHECKMULTISIG sighash} = \text{ComputeWitnessSignatureHash}(tx, i, \text{suffix}, amount, type)$$
 
 $$\forall sv = \text{Base}: \text{CHECKMULTISIG removes all signature pushes from BaseScriptCode before any sighash computation, then applies SerializeScriptCode and CalculateSighash}$$
 
-*Proof*: Witness sighash ([§11.1.9](#1119-bip143-witness-sighash-computewitnesssignaturehash)) does not apply FindAndDelete. Legacy CHECKMULTISIG removes each signature push from scriptCode before computing any input's sighash. WitnessV0 CHECKMULTISIG uses the witness script as scriptCode ([§11.1.9.1](#11191-derivewitnessscriptcode-bip143-scriptcode)).
+*Proof*: Witness sighash ([§11.1.9](#1119-bip143-witness-sighash-computewitnesssignaturehash)) does not apply FindAndDelete. Legacy CHECKMULTISIG removes each signature push from scriptCode before computing any input's sighash. WitnessV0 CHECKMULTISIG uses the suffix after the last executed $\text{OP\_CODESEPARATOR}$ ([§11.1.9.1](#11191-derivewitnessscriptcode-bip143-scriptcode)). The suffix is the whole witness script only when none has executed.
 
 ---
 
@@ -168,11 +168,11 @@ $$\text{ApplyTransaction}(tx, us, h) = \text{ApplyTransactionWithId}(tx, \text{C
 
 ---
 
-*5.4 BIP Validation Rules › 5.4.1 BIP30: Duplicate Coinbase Prevention*
+*5.4 BIP Validation Rules › 5.4.1 BIP30: Duplicate transaction ids*
 
-**Theorem 5.4.1** (BIP30 Uniqueness): Except for those two blocks, a coinbase whose transaction id still has an unspent output is not a valid block.
+**Theorem 5.4.1** (BIP30 Uniqueness): Except for those two blocks, a transaction whose id still has an unspent output is not a valid block.
 
-*Proof*: If $\text{txid}(tx) \in \text{CoinbaseTxids}(us)$ and $(h, id) \notin \text{BIP30Repeat}$, then $\text{BIP30Check} = \text{invalid}$.
+*Proof*: If $\text{txid}(tx)$ still has an unspent output in $us$ and $(h, id) \notin \text{BIP30Repeat}$, then $\text{BIP30Check} = \text{invalid}$.
 
 After the height-in-coinbase rule, a chain whose block at that activation has the known hash cannot create a new duplicate until a pre-activation coinbase carries an indicated height of 1,983,702 or greater. The check is mandatory again from that height. Skipping the lookup is allowed only inside that window, and only on that chain.
 
@@ -198,9 +198,9 @@ Heights 1 through 16 are one opcode. `OP_1` is `0x51` and `OP_16` is `0x60`, whi
 
 *5.4 BIP Validation Rules › 5.4.3 BIP66: Strict DER Signature Validation*
 
-**Theorem 5.4.3** (BIP66 Strict DER Enforcement): BIP66 ensures all signatures after activation height are strictly DER-encoded.
+**Theorem 5.4.3** (BIP66 Strict DER Enforcement): A signature that is checked against a key after activation height is strictly DER-encoded. `OP_CHECKMULTISIG` does not look at a signature it never reaches.
 
-*Proof*: For any signature $sig$ at height $h \geq H_{66}$, if $\neg \text{IsStrictDER}(sig)$, then $\text{BIP66Check}(sig, h) = \text{invalid}$, causing script validation to fail. This ensures that all signatures after activation conform to strict DER encoding, preventing signature malleability.
+*Proof*: For a signature that is checked against a key at height $h \geq H_{66}$, if $\neg \text{IsStrictDER}(sig)$, then $\text{BIP66Check}(sig, h) = \text{invalid}$ and the script fails. A signature the check never reaches is not part of that rule.
 
 **Formula** (**F_BIP66ActivationBelow**):
 $$result == 1$$
@@ -241,7 +241,7 @@ Before BIP90 activation (fork not yet active), all blocks pass the version enfor
 
 *5.4 BIP Validation Rules › 5.4.5 BIP147: NULLDUMMY Enforcement*
 
-**Theorem 5.4.5** (BIP147 NULLDUMMY Enforcement): When `SCRIPT_VERIFY_NULLDUMMY` is set, the extra stack element under the `OP_CHECKMULTISIG` signatures is zero-length.
+**Theorem 5.4.5** (BIP147 NULLDUMMY Enforcement): When `SCRIPT_VERIFY_NULLDUMMY` is set, the extra stack element under the `OP_CHECKMULTISIG` or `OP_CHECKMULTISIGVERIFY` signatures is zero-length. The opcode is the same check.
 
 *Proof*: The interpreter pops $n$, the $n$ keys, $m$, and the $m$ signatures, then requires the next element to be empty. The flag is off before BIP147, so a non-empty dummy passes. The same check applies to a redeem script and a witness script.
 
@@ -464,7 +464,7 @@ Where $\text{LocktimeSatisfied}$ checks if the relative locktime constraint is m
 
 *Proof*: $\text{EvaluateSequenceLocks}$ is the case analysis of disabled / height / time guards. This is proven by blvm-spec-lock formal verification of **F_EvalSeqLocksDisabled**, **F_EvalSeqLocksHeightNotMet**, **F_EvalSeqLocksHeightMet**, **F_EvalSeqLocksTimeNotMet**, **F_EvalSeqLocksTimeMet**, and **F_EvalSeqLocksBothMet**.
 
-**OP_CHECKSEQUENCEVERIFY** (opcode `0xb2`), when the CSV flag is set, reads the same 5-byte signed script number as CLTV. If bit 31 of that non-negative value is set, the opcode succeeds on every transaction version and does not compare input sequences. Otherwise the transaction version is the unsigned 32-bit wire word and must be at least 2. Wire `0xffffffff` and wire `0x80000000` enable CSV. A version below 2 fails the opcode.
+**OP_CHECKSEQUENCEVERIFY** (opcode `0xb2`), when the CSV flag is set, reads the same 5-byte signed script number as CLTV. If bit 31 of that non-negative value is set, the opcode succeeds on every transaction version and does not compare input sequences. Otherwise the transaction version is the unsigned 32-bit wire word and must be at least 2. Wire `0xffffffff` and wire `0x80000000` enable CSV. A version below 2 fails the opcode. When that bit is clear and the version is at least 2, the opcode fails when bit 31 of the input's own sequence is set, when the operand and the sequence are not the same kind, and when the operand's value is above the sequence's value.
 
 **Formula** (**F_CsvVersionBelowTwoFails**):
 $$result == false$$
@@ -657,9 +657,9 @@ flowchart TD
 **Theorem 7.1.2** (Difficulty Adjustment Bounds Enforcement): Difficulty adjustment respects maximum and minimum bounds:
 
 $$\forall h \in \mathcal{H}, prev \in \mathcal{H}^*, n \in \text{Network}:$$
-$$\text{GetNextWorkRequired}(h, prev, n) \leq \text{MAX\_TARGET} \land \text{GetNextWorkRequired}(h, prev, n) > 0$$
+$$\text{GetNextWorkRequired}(h, prev, n) \leq \text{MAX\_TARGET}$$
 
-*Proof*: The algorithm clamps compact bits to $\text{MAX\_TARGET}$ and rejects $0$. This is proven by blvm-spec-lock formal verification of **F_NextWorkClamped**.
+*Proof*: The algorithm clamps compact bits to $\text{MAX\_TARGET}$. It does not reject $0$. This is proven by blvm-spec-lock formal verification of **F_NextWorkClamped**.
 
 ---
 
@@ -744,27 +744,25 @@ $T_{\text{block}} = 600$.
 
 *8.1 Economic Security*
 
-**Theorem 8.1** (UTXO Set Invariant): The UTXO set maintains the invariant that the sum of all UTXO values equals the total money supply.
+**Theorem 8.1** (Coins and issued supply): At height $h$ the sum of coin values is at most $\text{TotalSupply}(h)$. On the main chain it is less. The genesis coinbase is not a coin. Two later coinbases overwrote earlier ones of the same id. A coinbase may claim less than the subsidy plus fees (`BLK-006`). An output that can never be spent is not a coin.
 
 **VerifyUtxoSupply**: $\mathcal{US} \times \mathbb{N} \rightarrow \{\text{true}, \text{false}\}$
 
-$$\text{VerifyUtxoSupply}(us, h) = \text{true} \iff \sum_{utxo \in us} utxo.\text{value} = \text{TotalSupply}(h)$$
+$$\text{VerifyUtxoSupply}(us, h) = \text{true} \iff \text{TotalSupply}(h) \in [0, \text{MAX\_MONEY}] \land (\forall utxo \in us:\ utxo.\text{value} \in [0, \text{MAX\_MONEY}]) \land \sum_{utxo \in us} utxo.\text{value} \leq \text{TotalSupply}(h)$$
 
-*Proof*: Let $US_h$ be the UTXO set at height $h$. We prove by induction:
+The sum uses a checked addition. Overflow is false. This is a debug check. It does not reject a block.
 
-**Base case**: At height 0 (genesis block), the UTXO set contains only the coinbase output, so the invariant holds.
+*Proof*: The equality with $\text{TotalSupply}(h)$ is not the claim.
 
-**Inductive step**: Assume the invariant holds at height $h-1$. For block $b$ at height $h$:
+**Base case**: At height 0 the genesis coinbase is not a coin, so the sum of coins is not $\text{TotalSupply}(0)$.
 
-1. **Non-coinbase transactions**: Each transaction $tx$ satisfies:
-   $$\sum_{i \in tx.inputs} us(i.prevout).value = \sum_{o \in tx.outputs} o.value + \text{fee}(tx)$$
+**Inductive step**: Assume the sum of coins at height $h-1$ is at most $\text{TotalSupply}(h-1)$.
 
-2. **Coinbase transaction**: Only adds value (block subsidy + fees) without spending any inputs.
+1. **Non-coinbase transactions**: The fee is the difference between the inputs and the outputs. That difference was already in the set. It is not a new issue of supply.
 
-3. **UTXO set update**: 
-   $$\sum_{utxo \in US_h} utxo.value = \sum_{utxo \in US_{h-1}} utxo.value + \text{GetBlockSubsidy}(h) + \sum_{tx \in b.transactions} \text{fee}(tx)$$
+2. **Coinbase transaction**: The coinbase adds at most the subsidy plus those fees (`BLK-006`). The fees were already in the previous sum, so the net addition is at most $\text{GetBlockSubsidy}(h)$.
 
-Therefore, the total UTXO value increases by exactly the block subsidy plus fees, maintaining the invariant.
+The main chain is short of $\text{TotalSupply}(h)$ for the four reasons in the theorem. The fees are not added a second time.
 
 ---
 
@@ -797,11 +795,11 @@ and cannot be recovered.
 **Theorem 8.4** (Script Execution Bounds): Script execution is bounded in time and space.
 
 *Proof*: From the script limits:
-- Maximum script size: $L_{script} = 10,000$ bytes
-- Maximum operations: $L_{ops} = 201$
+- Maximum script size: $L_{script} = 10,000$ bytes for Base and WitnessV0. A Tapscript is not held to this limit.
+- Maximum operations: $L_{ops} = 201$ for Base and WitnessV0. A Tapscript is not held to this cap.
 - Maximum combined stack and altstack size: $L_{stack} = 1,000$ (where $|stack| + |altstack| \leq L_{stack}$)
 
-Since each operation takes constant time and the combined stack and altstack size is bounded, script execution is [$O(L_{ops}) = O(1)$](https://en.wikipedia.org/wiki/Big_O_notation) in the worst case.
+For Base and WitnessV0, each operation takes constant time and the combined stack and altstack size is bounded, so script execution is [$O(L_{ops}) = O(1)$](https://en.wikipedia.org/wiki/Big_O_notation) in the worst case.
 
 ---
 
@@ -940,7 +938,7 @@ The scriptSig of a nested witness spend is the canonical push of the redeem scri
 
 **Theorem 11.2.1** (Taproot Empty ScriptSig): Taproot transactions require empty scriptSig for all inputs spending P2TR outputs.
 
-*Proof*: Taproot validation happens entirely through witness data (key path or script path). The scriptPubKey `OP_1 <32-byte-hash>` is not executable as a script, so scriptSig must be empty. If scriptSig is non-empty, validation fails before witness processing. Before activation the same output is a witness program whose witness is ignored.
+*Proof*: Taproot validation happens entirely through witness data (key path or script path). The scriptPubKey `OP_1 <32-byte-hash>` is not executable as a script, so scriptSig must be empty. If scriptSig is non-empty, validation fails before witness processing. The same output is spent under the block script mask. Height 709,632 is not that gate.
 
 **Formula** (**F_TaprootOutputScriptLengthInvalid**):
 $$result == false$$
@@ -961,7 +959,7 @@ When the scriptPubKey is not exactly 34 bytes, IsTaprootOutput always returns fa
 
 **Theorem 11.2.3** (Tapscript Sighash Uniqueness): For fixed transaction $tx$, input index $i$, UTXO data $us$, tapscript $s$, leaf version $v$, codesep position $\text{codesep}$, and sighash type $type$, $\text{ComputeTapscriptSignatureHash}(tx, i, us, s, v, \text{codesep}, type)$ is uniquely determined.
 
-*Proof*: SigMsgBase is deterministic from $(tx, i, us, type)$ when a hash is returned. TapLeafHash is deterministic. The extension $ext$ is concatenation of fixed-length fields. TaggedHash is a deterministic cryptographic hash, so each successful call produces one 32-byte hash. SIGHASH_SINGLE with no output at index $i$ is not one of those calls: it returns no hash, for both this function and $\text{ComputeTaprootSignatureHash}$.
+*Proof*: SigMsg is deterministic from $(tx, i, us, type)$ when a hash is returned. The three extension fields are appended after that message. They are not part of the key-path message. TapLeafHash is deterministic. TaggedHash is a deterministic cryptographic hash, so each successful call produces one 32-byte hash. SIGHASH_SINGLE with no output at index $i$ is not one of those calls: it returns no hash, for both this function and $\text{ComputeTaprootSignatureHash}$.
 
 **Formula** (**F_TapscriptSighashSingleMissingOutput**):
 $$result == false$$
@@ -1033,13 +1031,11 @@ $$\forall x \in \mathcal{D}: \text{serialize}(x) \text{ is deterministic (same i
 
 *13.3 Engineering Invariants › 13.3.5 Integration Proofs*
 
-**Theorem 13.3.5.1** (BIP65/BIP112 Locktime Consistency): BIP65 (CLTV) and BIP112 (CSV) use shared locktime logic consistently:
+**Theorem 13.3.5.1** (CLTV locktime type): The boundary at $500{,}000{,}000$ is the CLTV type rule. It is not the kind of a relative lock.
 
-$$\forall lt \in \mathbb{N}_{32}:$$
-$$\text{DecodeLocktime}(\text{EncodeLocktime}(lt)) = lt \land$$
-$$\text{LocktimeType}(lt) \text{ is consistent for CLTV and CSV}$$
+$$\forall lt \in \mathbb{N}_{32}: \text{DecodeLocktime}(\text{EncodeLocktime}(lt)) = lt$$
 
-*Proof*: CLTV and CSV share $\text{LocktimeType}$. Type determination is proven by blvm-spec-lock formal verification of **F_LocktimeTypeIsHeight** and **F_LocktimeTypeIsTimestamp**. Encode/decode round-trip is not a Z3 arithmetic obligation.
+*Proof*: Below $500{,}000{,}000$ the type is a block height, and at or above it the type is a timestamp. That determination is proven by blvm-spec-lock formal verification of **F_LocktimeTypeIsHeight** and **F_LocktimeTypeIsTimestamp**. Encode/decode round-trip is not a Z3 arithmetic obligation. A relative lock's kind is bit 22 (`CTX-002`).
 
 **Formula** (**F_LocktimeTypeIsHeight**):
 $$result \geq 0$$
