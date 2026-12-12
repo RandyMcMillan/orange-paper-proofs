@@ -350,7 +350,7 @@ $$\forall tx \in \mathcal{TX}, lt \in \mathbb{N}_{32}: \text{BIP65Check}(tx, i, 
 **Formula** (**F_BIP65Passes**):
 $$result == true$$
 
-When locktime types match and transaction locktime meets the script minimum ($tx\_locktime \geq stack\_locktime$), CLTV validation passes. $(tx\_locktime, stack\_locktime) = (0, 0)$ with matching types is valid on mainnet (block 659901).
+When both locktimes are block heights ($tx\_locktime < 500{,}000{,}000$ and $stack\_locktime < 500{,}000{,}000$), so their types match, and transaction locktime meets the script minimum ($tx\_locktime \geq stack\_locktime$), CLTV validation passes. $(tx\_locktime, stack\_locktime) = (0, 0)$ with matching types is valid on mainnet (block 659901).
 
 **Formula** (**F_BIP65PassesTimestamp**):
 $$result == true$$
@@ -964,7 +964,7 @@ When the scriptPubKey is not exactly 34 bytes, IsTaprootOutput always returns fa
 **Formula** (**F_TapscriptSighashSingleMissingOutput**):
 $$result == false$$
 
-When the output type is 3 and $input\_index \geq n\_outputs$, no tapscript signature hash is produced.
+When $output\_type = 3$, $n\_outputs \geq 0$ and $input\_index \geq n\_outputs$, no tapscript signature hash is produced.
 
 ---
 
@@ -1040,7 +1040,7 @@ $$\forall lt \in \mathbb{N}_{32}: \text{DecodeLocktime}(\text{EncodeLocktime}(lt
 **Formula** (**F_LocktimeTypeIsHeight**):
 $$result \geq 0$$
 
-Headroom below the block-height/timestamp boundary: $result = 500{,}000{,}000 - lt \geq 0$ when $lt < 500{,}000{,}000$. Establishes that a locktime value in the block-height range has non-negative distance from the threshold.
+Headroom below the block-height/timestamp boundary: $result = 500{,}000{,}000 - lt \geq 0$ when $0 \leq lt < 500{,}000{,}000$. Establishes that a locktime value in the block-height range has non-negative distance from the threshold.
 
 **Formula** (**F_LocktimeTypeIsTimestamp**):
 $$result \geq 0$$
