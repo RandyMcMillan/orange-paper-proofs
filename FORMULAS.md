@@ -343,6 +343,78 @@
 - *11.2 Taproot › 11.2.8 Tapscript Opcodes and SigOp Counting (BIP 342)*<br>
   **F_TapscriptTruncatedPushNotSuccess**<br>
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-light.png" alt="result == false" width="117" height="19" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.1 P2MR Output Script and Control Block (BIP 360)*<br>
+  **F_P2mrOutputScriptLengthInvalid**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-light.png" alt="result == false" width="117" height="19" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.1 P2MR Output Script and Control Block (BIP 360)*<br>
+  **F_P2mrControlBlockSizeValid**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a5fe9a6eba06816aef94a5555564f2be151a1f38aa737c12924f37694d42e02e-light.png" alt="result == true" width="110" height="16" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.1 P2MR Output Script and Control Block (BIP 360)*<br>
+  **F_P2mrControlBlockDepthExceedsMax**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-light.png" alt="result == false" width="117" height="19" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.1 P2MR Output Script and Control Block (BIP 360)*<br>
+  **F_P2mrControlBlockParityZeroInvalid**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-light.png" alt="result == false" width="117" height="19" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.2 SHRINCS Signature Format and Sizing (Draft v0.2.0)*<br>
+  **F_ShrincsStatelessSignatureSize**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/442e4cbc04d04f2441a268ef3de2c838dcc9b08f5b14172c7a38c6ac41d9889e-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/442e4cbc04d04f2441a268ef3de2c838dcc9b08f5b14172c7a38c6ac41d9889e-light.png" alt="result == 5777" width="112" height="16" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.2 SHRINCS Signature Format and Sizing (Draft v0.2.0)*<br>
+  **F_ShrincsStatefulDepthFromIndicator**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/6981a80bc115d1f65fd6706969606d37cb365877d815dd92c2db00a0247ea70c-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/6981a80bc115d1f65fd6706969606d37cb365877d815dd92c2db00a0247ea70c-light.png" alt="result == 255 - indicator" width="189" height="17" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.2 SHRINCS Signature Format and Sizing (Draft v0.2.0)*<br>
+  **F_ShrincsStatefulLeafIndexOutOfRange**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-light.png" alt="result == false" width="117" height="19" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.3 OP_CHECKSHRINCS Opcodes, Validation Weight, and Element Limits*<br>
+  **F_CheckShrincsValidationWeightCost**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/64143f7a6e9067dd371c82ecc049199ca2ea3238fb3dd37ff7be8aac43dfe85c-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/64143f7a6e9067dd371c82ecc049199ca2ea3238fb3dd37ff7be8aac43dfe85c-light.png" alt="result == 750" width="104" height="16" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.3 OP_CHECKSHRINCS Opcodes, Validation Weight, and Element Limits*<br>
+  **F_CheckShrincsElementLimitUniform**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/da78cac403aa75280d53518dcfc9c454e8ea22b1a272f9ef94340d8e33f97572-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/da78cac403aa75280d53518dcfc9c454e8ea22b1a272f9ef94340d8e33f97572-light.png" alt="result == 6000" width="112" height="16" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.3 OP_CHECKSHRINCS Opcodes, Validation Weight, and Element Limits*<br>
+  **F_CheckShrincsExplicitZeroHashTypeRejected**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-light.png" alt="result == false" width="117" height="19" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*<br>
+  **F_P521Packed66PubkeySize**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/6bba6410fc968cfc71380127a65db5ee7988d31085f8e35b7bd1cdef1821162d-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/6bba6410fc968cfc71380127a65db5ee7988d31085f8e35b7bd1cdef1821162d-light.png" alt="result == 66" width="96" height="16" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*<br>
+  **F_P521SignatureSizeWithoutHashType**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/55cf373d2aa555a41ad99c427f63c8fd382960b2399644e88bb834d7a34bee3b-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/55cf373d2aa555a41ad99c427f63c8fd382960b2399644e88bb834d7a34bee3b-light.png" alt="result == 132" width="104" height="16" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*<br>
+  **F_P521KeyVersion**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/954e6d64d8b66d3525d93f87b85f1eb760ffbd45c0880dd1d129293fcf25a2d3-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/954e6d64d8b66d3525d93f87b85f1eb760ffbd45c0880dd1d129293fcf25a2d3-light.png" alt="result == 4" width="88" height="16" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*<br>
+  **F_P521ValidationWeightCost**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d51106abf8cd57d2f41cba034c07705c8559b3faf2c5ee19ff54b8716bbaa92e-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d51106abf8cd57d2f41cba034c07705c8559b3faf2c5ee19ff54b8716bbaa92e-light.png" alt="result == 201" width="104" height="16" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*<br>
+  **F_P521ExplicitZeroHashTypeRejected**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-light.png" alt="result == false" width="117" height="19" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*<br>
+  **F_CsmuxLeafVersion**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/265f8e05ef34f9f3e931695c4e53d1895f130eb88a4a4859822d4db11ce57f00-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/265f8e05ef34f9f3e931695c4e53d1895f130eb88a4a4859822d4db11ce57f00-light.png" alt="result == 194" width="104" height="16" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*<br>
+  **F_CsmuxSchnorrFlag**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a2eaf1e553a37cc7655456bc7ab263b8b3703ecdd123782ef3178d6b148ca3ae-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a2eaf1e553a37cc7655456bc7ab263b8b3703ecdd123782ef3178d6b148ca3ae-light.png" alt="result == 2" width="88" height="16" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*<br>
+  **F_CsmuxBip340SignatureSize**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/7190faeb62df247e5240544ed1d7aa440d8f0af01344b6164d4c6af0cb0872ac-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/7190faeb62df247e5240544ed1d7aa440d8f0af01344b6164d4c6af0cb0872ac-light.png" alt="result == 65" width="96" height="16" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*<br>
+  **F_CsmuxSchnorrCost**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/861949730a6c12c43a612468cd451d5415362b4886d59ecf75e78d72674ccdf5-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/861949730a6c12c43a612468cd451d5415362b4886d59ecf75e78d72674ccdf5-light.png" alt="result == 50" width="96" height="16" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*<br>
+  **F_PanicShrincsFlag**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a7a5dfa56c733ad4f5181c63e24540dab3bafbde6fd5df7a189126878ee8096b-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a7a5dfa56c733ad4f5181c63e24540dab3bafbde6fd5df7a189126878ee8096b-light.png" alt="result == 3" width="88" height="16" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*<br>
+  **F_PanicShrincsStatefulCost**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/f8bc993c282eca79d281255f568f9503f680fb0255e23f9520987fe36b1241f7-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/f8bc993c282eca79d281255f568f9503f680fb0255e23f9520987fe36b1241f7-light.png" alt="result == 75" width="96" height="16" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*<br>
+  **F_PanicShrincsStatelessCost**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/64143f7a6e9067dd371c82ecc049199ca2ea3238fb3dd37ff7be8aac43dfe85c-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/64143f7a6e9067dd371c82ecc049199ca2ea3238fb3dd37ff7be8aac43dfe85c-light.png" alt="result == 750" width="104" height="16" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*<br>
+  **F_CsmuxElementLimit**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/da78cac403aa75280d53518dcfc9c454e8ea22b1a272f9ef94340d8e33f97572-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/da78cac403aa75280d53518dcfc9c454e8ea22b1a272f9ef94340d8e33f97572-light.png" alt="result == 6000" width="112" height="16" align="middle"></picture>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*<br>
+  **F_CsmuxDefaultSighashRejected**<br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-light.png" alt="result == false" width="117" height="19" align="middle"></picture>
 - *13.3 Engineering Invariants › 13.3.1 Integer Arithmetic Overflow/Underflow*<br>
   **F_OutputSumBounded**<br>
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/29fb981a445fbfef8cbd8970e7b8e1c9fc7974c832b62b6f0503c15494d50c0a-light.png" alt="result == 0" width="88" height="16" align="middle"></picture>
@@ -1543,6 +1615,246 @@ When <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.g
 
 The tapscript success-opcode scan uses the same push rule. A direct push or `OP_PUSHDATA1`/`OP_PUSHDATA2`/`OP_PUSHDATA4` whose length header or payload does not fit is not an opcode. The scan stops. Leftover length bytes are not success opcodes, so the script does not succeed.
 
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.1 P2MR Output Script and Control Block (BIP 360)*
+
+**Formula** (**F_P2mrOutputScriptLengthInvalid**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/99bc44e677900780d5952a96e6f9573a29973d400aa00c2d4cc3af7e67cca253-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/99bc44e677900780d5952a96e6f9573a29973d400aa00c2d4cc3af7e67cca253-light.png" alt="result == false" width="117" height="19" align="middle"></picture>
+
+When the scriptPubKey length is not exactly 34 bytes, `ValidateP2mrScript` returns `false`.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.1 P2MR Output Script and Control Block (BIP 360)*
+
+**Formula** (**F_P2mrControlBlockSizeValid**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/8c8fc406b9da18c15ec5c177b462e7a8b51ef24d9796eab255f02cb13c45f6a4-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/8c8fc406b9da18c15ec5c177b462e7a8b51ef24d9796eab255f02cb13c45f6a4-light.png" alt="result == true" width="110" height="16" align="middle"></picture>
+
+Any control block length `len` satisfying `len >= 1`, `len <= 4097`, and `(len - 1) % 32 == 0` corresponds to a valid Merkle proof depth <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/c6361475ba4e7b55885875c2dbea52e55648ce44d2c6a1fc8dcd48c84f4ae2ed-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/c6361475ba4e7b55885875c2dbea52e55648ce44d2c6a1fc8dcd48c84f4ae2ed-light.png" alt="m \in [0, 128]" width="86" height="20" align="middle"></picture>.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.1 P2MR Output Script and Control Block (BIP 360)*
+
+**Formula** (**F_P2mrControlBlockDepthExceedsMax**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/99bc44e677900780d5952a96e6f9573a29973d400aa00c2d4cc3af7e67cca253-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/99bc44e677900780d5952a96e6f9573a29973d400aa00c2d4cc3af7e67cca253-light.png" alt="result == false" width="117" height="19" align="middle"></picture>
+
+Any control block length `len` with `len > 4097` (exceeding the maximum 128-node Merkle proof) is unconditionally rejected.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.1 P2MR Output Script and Control Block (BIP 360)*
+
+**Formula** (**F_P2mrControlBlockParityZeroInvalid**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/99bc44e677900780d5952a96e6f9573a29973d400aa00c2d4cc3af7e67cca253-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/99bc44e677900780d5952a96e6f9573a29973d400aa00c2d4cc3af7e67cca253-light.png" alt="result == false" width="117" height="19" align="middle"></picture>
+
+A P2MR control block whose first byte has parity bit <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a2f5e8d3f74ff4e4e71cfc6a89d768f42f8ac130d74aaf1e7ab61c3757b12327-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/a2f5e8d3f74ff4e4e71cfc6a89d768f42f8ac130d74aaf1e7ab61c3757b12327-light.png" alt="cb[0] \bmod 2 = 0" width="112" height="20" align="middle"></picture> is unconditionally rejected.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.2 SHRINCS Signature Format and Sizing (Draft v0.2.0)*
+
+**Formula** (**F_ShrincsStatelessSignatureSize**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/b1230ff1ad92b523a8d0e4fcf8a23427de2a710f1d903972eaf126aac0dba48e-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/b1230ff1ad92b523a8d0e4fcf8a23427de2a710f1d903972eaf126aac0dba48e-light.png" alt="result == 5777" width="112" height="16" align="middle"></picture>
+
+When the indicator byte is `255` (`0xff`), the exact SHRINCS stateless signature length is 5,777 bytes.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.2 SHRINCS Signature Format and Sizing (Draft v0.2.0)*
+
+**Formula** (**F_ShrincsStatefulDepthFromIndicator**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/fab47c7c840f2cd31a0a0068c5d9c37ed858f25a046842b6cdceacbc0b94f96f-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/fab47c7c840f2cd31a0a0068c5d9c37ed858f25a046842b6cdceacbc0b94f96f-light.png" alt="result == 255 - indicator" width="189" height="17" align="middle"></picture>
+
+For any stateful indicator byte <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/e19c58ddcfe4e6bf530c18ebb49a3cd048d3ef347592c8b85c49654314141a73-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/e19c58ddcfe4e6bf530c18ebb49a3cd048d3ef347592c8b85c49654314141a73-light.png" alt="0 \leq indicator \leq 254" width="144" height="18" align="middle"></picture>, the FXMSS subtree depth is <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/53949dbc29f6e2672cb1555d4312810cf1908dda1940510036df7d436f3fabb0-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/53949dbc29f6e2672cb1555d4312810cf1908dda1940510036df7d436f3fabb0-light.png" alt="D = 255 - indicator \in [1, 255]" width="215" height="20" align="middle"></picture>.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.2 SHRINCS Signature Format and Sizing (Draft v0.2.0)*
+
+**Formula** (**F_ShrincsStatefulLeafIndexOutOfRange**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/99bc44e677900780d5952a96e6f9573a29973d400aa00c2d4cc3af7e67cca253-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/99bc44e677900780d5952a96e6f9573a29973d400aa00c2d4cc3af7e67cca253-light.png" alt="result == false" width="117" height="19" align="middle"></picture>
+
+When the stateful subtree depth <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/ab3ffd1b5cf1bb9144e489546bfcd7a1947155b9ff0442177a982da9867ea748-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/ab3ffd1b5cf1bb9144e489546bfcd7a1947155b9ff0442177a982da9867ea748-light.png" alt="D &lt; 64" width="55" height="16" align="middle"></picture> and the decoded leaf index satisfies <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/0f3a9aba40f3f9e503b87b4efdb90b55a169303499da8a87ebdca4dd12e697f5-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/0f3a9aba40f3f9e503b87b4efdb90b55a169303499da8a87ebdca4dd12e697f5-light.png" alt="\text{idx} \geq 2^D" width="66" height="20" align="middle"></picture>, verification rejects the signature.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.3 OP_CHECKSHRINCS Opcodes, Validation Weight, and Element Limits*
+
+**Formula** (**F_CheckShrincsValidationWeightCost**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/306810d8135054d26cd7592a4de477d9519c179e6b5a935cbd6be804f097d92f-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/306810d8135054d26cd7592a4de477d9519c179e6b5a935cbd6be804f097d92f-light.png" alt="result == 750" width="104" height="16" align="middle"></picture>
+
+For a 48-byte SHRINCS public key and a non-empty signature with stateless indicator `255`, `OP_CHECKSHRINCS*` subtracts exactly 750 units from the tapscript validation weight budget (versus 75 units for stateful indicators `0..=254`, and 0 for unknown pubkey lengths).
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.3 OP_CHECKSHRINCS Opcodes, Validation Weight, and Element Limits*
+
+**Formula** (**F_CheckShrincsElementLimitUniform**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/c1d13b7bd63fa046b4b84400827c6330c4bca32307eebf0f00c3a30e50f4e57c-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/c1d13b7bd63fa046b4b84400827c6330c4bca32307eebf0f00c3a30e50f4e57c-light.png" alt="result == 6000" width="112" height="16" align="middle"></picture>
+
+When a Tapscript leaf contains `OP_CHECKSHRINCS`, `OP_CHECKSHRINCSVERIFY`, or `OP_CHECKSHRINCSADD` and `SCRIPT_VERIFY_CHECKSHRINCS` is set, the uniform maximum script element size is 6,000 bytes (520 bytes otherwise).
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.3 OP_CHECKSHRINCS Opcodes, Validation Weight, and Element Limits*
+
+**Formula** (**F_CheckShrincsExplicitZeroHashTypeRejected**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/99bc44e677900780d5952a96e6f9573a29973d400aa00c2d4cc3af7e67cca253-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/99bc44e677900780d5952a96e6f9573a29973d400aa00c2d4cc3af7e67cca253-light.png" alt="result == false" width="117" height="19" align="middle"></picture>
+
+When a SHRINCS signature has length <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/5fb118c32b6a21f7c51535f6bf5c3121d99f71ec176d7f50bf433df088f9a6b3-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/5fb118c32b6a21f7c51535f6bf5c3121d99f71ec176d7f50bf433df088f9a6b3-light.png" alt="S + 1" width="42" height="17" align="middle"></picture> and trailing hash type byte `0x00`, hash-type validation rejects it (`SIGHASH_DEFAULT` must be encoded implicitly via length <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/8f3a6b5e739c78edc99f147ed2fdf5878e09d4bb7f96a2f97b294be28560b4d7-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/8f3a6b5e739c78edc99f147ed2fdf5878e09d4bb7f96a2f97b294be28560b4d7-light.png" alt="S" width="15" height="16" align="middle"></picture>).
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*
+
+**Formula** (**F_P521Packed66PubkeySize**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d7864d5f5fc386b6f300c7d5aa9493f08591bc584bb1b3127b3b62cd4158a396-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d7864d5f5fc386b6f300c7d5aa9493f08591bc584bb1b3127b3b62cd4158a396-light.png" alt="result == 66" width="96" height="16" align="middle"></picture>
+
+A Hashstone P-521 public key is exactly 66 bytes.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*
+
+**Formula** (**F_P521SignatureSizeWithoutHashType**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/8b03832a3e0232bcf0d6e1ea1826f60ab710f28fefb0a00ac3d4fc39f753a7b9-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/8b03832a3e0232bcf0d6e1ea1826f60ab710f28fefb0a00ac3d4fc39f753a7b9-light.png" alt="result == 132" width="104" height="16" align="middle"></picture>
+
+A Hashstone P-521 signature without an appended hash-type byte is exactly 132 bytes.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*
+
+**Formula** (**F_P521KeyVersion**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/748470c6978a95be95430477c65e903b07d86c3691313d3054d2299c55a794de-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/748470c6978a95be95430477c65e903b07d86c3691313d3054d2299c55a794de-light.png" alt="result == 4" width="88" height="16" align="middle"></picture>
+
+Hashstone packed66 Schnorr signatures commit to BIP 342 `key_version` `0x04`.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*
+
+**Formula** (**F_P521ValidationWeightCost**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/545f53c231e41fafcd044d2c7589e22d5eb09ddca13e7e8d12a418fefa77afe2-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/545f53c231e41fafcd044d2c7589e22d5eb09ddca13e7e8d12a418fefa77afe2-light.png" alt="result == 201" width="104" height="16" align="middle"></picture>
+
+A non-empty signature against a 66-byte Hashstone key subtracts exactly 201 units from the tapscript validation weight budget.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*
+
+**Formula** (**F_P521ExplicitZeroHashTypeRejected**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/99bc44e677900780d5952a96e6f9573a29973d400aa00c2d4cc3af7e67cca253-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/99bc44e677900780d5952a96e6f9573a29973d400aa00c2d4cc3af7e67cca253-light.png" alt="result == false" width="117" height="19" align="middle"></picture>
+
+When a Hashstone P-521 signature has length 133 and trailing hash type byte `0x00`, hash-type validation rejects it (`SIGHASH_DEFAULT` must be encoded implicitly via length 132).
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*
+
+**Formula** (**F_CsmuxLeafVersion**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/b867621ab0ad77a454ed1adff0cb01873b3db4ce6bfbecab759e468920719c68-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/b867621ab0ad77a454ed1adff0cb01873b3db4ce6bfbecab759e468920719c68-light.png" alt="result == 194" width="104" height="16" align="middle"></picture>
+
+CHECKSIGMUX leaf version `0xc2` is decimal 194.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*
+
+**Formula** (**F_CsmuxSchnorrFlag**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/8c61093c02d1b04f37544d37756fea950c5bce00c660b9bba7c6da1f93335441-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/8c61093c02d1b04f37544d37756fea950c5bce00c660b9bba7c6da1f93335441-light.png" alt="result == 2" width="88" height="16" align="middle"></picture>
+
+CHECKSIGMUX flag `0x02` is BIP340 Schnorr.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*
+
+**Formula** (**F_CsmuxBip340SignatureSize**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/f3fd08930602abf42fa6d37757637e4a60a90c0db8a6bec30993c1ca1c248aac-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/f3fd08930602abf42fa6d37757637e4a60a90c0db8a6bec30993c1ca1c248aac-light.png" alt="result == 65" width="96" height="16" align="middle"></picture>
+
+A CHECKSIGMUX BIP340 signature is exactly 65 bytes: 64 bytes of signature data and one nonzero `hash_type` byte. A 64-byte signature is invalid.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*
+
+**Formula** (**F_CsmuxSchnorrCost**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/c3c824f05030fd1675f489fbe0b312cc3cbff6c34bbf15315f6452fb107836fc-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/c3c824f05030fd1675f489fbe0b312cc3cbff6c34bbf15315f6452fb107836fc-light.png" alt="result == 50" width="96" height="16" align="middle"></picture>
+
+A defined flag `0x02` verification costs 50 validation-weight units, including when verification fails.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*
+
+**Formula** (**F_PanicShrincsFlag**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/84b5806cd17a535e7fa6cf4464c10890ccee0acad66f7d833c964916582132f7-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/84b5806cd17a535e7fa6cf4464c10890ccee0acad66f7d833c964916582132f7-light.png" alt="result == 3" width="88" height="16" align="middle"></picture>
+
+PANIC CHECKSIGMUX flag `0x03` is SHRINCS.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*
+
+**Formula** (**F_PanicShrincsStatefulCost**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/36b902918a764f25997c329713f7f8904c024c6cfbe37a341e80fe91d0776af2-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/36b902918a764f25997c329713f7f8904c024c6cfbe37a341e80fe91d0776af2-light.png" alt="result == 75" width="96" height="16" align="middle"></picture>
+
+A defined flag `0x03` verification whose `signature_data` does not start with indicator 255 costs 75 validation-weight units.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*
+
+**Formula** (**F_PanicShrincsStatelessCost**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/306810d8135054d26cd7592a4de477d9519c179e6b5a935cbd6be804f097d92f-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/306810d8135054d26cd7592a4de477d9519c179e6b5a935cbd6be804f097d92f-light.png" alt="result == 750" width="104" height="16" align="middle"></picture>
+
+A defined flag `0x03` verification whose `signature_data` starts with indicator 255 costs 750 validation-weight units.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*
+
+**Formula** (**F_CsmuxElementLimit**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/c1d13b7bd63fa046b4b84400827c6330c4bca32307eebf0f00c3a30e50f4e57c-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/c1d13b7bd63fa046b4b84400827c6330c4bca32307eebf0f00c3a30e50f4e57c-light.png" alt="result == 6000" width="112" height="16" align="middle"></picture>
+
+When CHECKSIGMUX leaf `0xc2` is executed, the uniform maximum script element size is 6,000 bytes.
+
+---
+
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*
+
+**Formula** (**F_CsmuxDefaultSighashRejected**):
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/99bc44e677900780d5952a96e6f9573a29973d400aa00c2d4cc3af7e67cca253-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/99bc44e677900780d5952a96e6f9573a29973d400aa00c2d4cc3af7e67cca253-light.png" alt="result == false" width="117" height="19" align="middle"></picture>
+
+A CHECKSIGMUX signature whose trailing `hash_type` byte is `0x00` is rejected.
+
 ## 13. Engineering-Specific Edge Cases
 
 *13.3 Engineering Invariants › 13.3.1 Integer Arithmetic Overflow/Underflow*
@@ -1889,7 +2201,7 @@ no negative value is representable.
 
 ## About this registry
 
-All `F_*` formula blocks extracted from [`BTCDecoded/blvm-spec`](https://github.com/BTCDecoded/blvm-spec): `PROTOCOL.md` (**125 behavioral formulas**, grouped by spec section) plus the [`VERIFIED_FORMULAS.md`](https://github.com/BTCDecoded/blvm-spec/blob/main/VERIFIED_FORMULAS.md) sidecar (type-level tautologies kept out of the paper proper).
+All `F_*` formula blocks extracted from [`BTCDecoded/blvm-spec`](https://github.com/BTCDecoded/blvm-spec): `PROTOCOL.md` (**149 behavioral formulas**, grouped by spec section) plus the [`VERIFIED_FORMULAS.md`](https://github.com/BTCDecoded/blvm-spec/blob/main/VERIFIED_FORMULAS.md) sidecar (type-level tautologies kept out of the paper proper).
 
 These are the discrete-math obligations that `blvm-spec-lock` verifies against the Rust implementation (Z3) and that the [`lean/`](lean/) model proves as theorems.
 
