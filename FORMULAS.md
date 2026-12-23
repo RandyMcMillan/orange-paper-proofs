@@ -373,19 +373,19 @@
 - *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.3 OP_CHECKSHRINCS Opcodes, Validation Weight, and Element Limits*<br>
   **F_CheckShrincsExplicitZeroHashTypeRejected**<br>
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-light.png" alt="result == false" width="117" height="19" align="middle"></picture>
-- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*<br>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone Tapscript Leaf `0xc2` (SHRINCS and packed66 P-521)*<br>
   **F_P521Packed66PubkeySize**<br>
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/6bba6410fc968cfc71380127a65db5ee7988d31085f8e35b7bd1cdef1821162d-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/6bba6410fc968cfc71380127a65db5ee7988d31085f8e35b7bd1cdef1821162d-light.png" alt="result == 66" width="96" height="16" align="middle"></picture>
-- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*<br>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone Tapscript Leaf `0xc2` (SHRINCS and packed66 P-521)*<br>
   **F_P521SignatureSizeWithoutHashType**<br>
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/55cf373d2aa555a41ad99c427f63c8fd382960b2399644e88bb834d7a34bee3b-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/55cf373d2aa555a41ad99c427f63c8fd382960b2399644e88bb834d7a34bee3b-light.png" alt="result == 132" width="104" height="16" align="middle"></picture>
-- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*<br>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone Tapscript Leaf `0xc2` (SHRINCS and packed66 P-521)*<br>
   **F_P521KeyVersion**<br>
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/954e6d64d8b66d3525d93f87b85f1eb760ffbd45c0880dd1d129293fcf25a2d3-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/954e6d64d8b66d3525d93f87b85f1eb760ffbd45c0880dd1d129293fcf25a2d3-light.png" alt="result == 4" width="88" height="16" align="middle"></picture>
-- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*<br>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone Tapscript Leaf `0xc2` (SHRINCS and packed66 P-521)*<br>
   **F_P521ValidationWeightCost**<br>
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d51106abf8cd57d2f41cba034c07705c8559b3faf2c5ee19ff54b8716bbaa92e-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d51106abf8cd57d2f41cba034c07705c8559b3faf2c5ee19ff54b8716bbaa92e-light.png" alt="result == 201" width="104" height="16" align="middle"></picture>
-- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*<br>
+- *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone Tapscript Leaf `0xc2` (SHRINCS and packed66 P-521)*<br>
   **F_P521ExplicitZeroHashTypeRejected**<br>
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-dark.png"><img src="https://raw.githubusercontent.com/RandyMcMillan/orange-paper-proofs/master/formula-images/d04b335bc3a8a4201fb92aa469203aaa36270d7c2cba08c1c46f5e503635cdc3-light.png" alt="result == false" width="117" height="19" align="middle"></picture>
 - *11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.6 PANIC and CHECKSIGMUX Leaf `0xc2`*<br>
@@ -1717,7 +1717,7 @@ When a SHRINCS signature has length <picture><source media="(prefers-color-schem
 
 ---
 
-*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone Tapscript Leaf `0xc2` (SHRINCS and packed66 P-521)*
 
 **Formula** (**F_P521Packed66PubkeySize**):
 
@@ -1727,7 +1727,7 @@ A Hashstone P-521 public key is exactly 66 bytes.
 
 ---
 
-*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone Tapscript Leaf `0xc2` (SHRINCS and packed66 P-521)*
 
 **Formula** (**F_P521SignatureSizeWithoutHashType**):
 
@@ -1737,7 +1737,7 @@ A Hashstone P-521 signature without an appended hash-type byte is exactly 132 by
 
 ---
 
-*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone Tapscript Leaf `0xc2` (SHRINCS and packed66 P-521)*
 
 **Formula** (**F_P521KeyVersion**):
 
@@ -1747,7 +1747,7 @@ Hashstone packed66 Schnorr signatures commit to BIP 342 `key_version` `0x04`.
 
 ---
 
-*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone Tapscript Leaf `0xc2` (SHRINCS and packed66 P-521)*
 
 **Formula** (**F_P521ValidationWeightCost**):
 
@@ -1757,7 +1757,7 @@ A non-empty signature against a 66-byte Hashstone key subtracts exactly 201 unit
 
 ---
 
-*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone P-521 Tapscript Keys (packed66)*
+*11.6 Post-Quantum Extensions: P2MR (BIP 360), Hashcover (SHRINCS), Hashstone (P-521), and PANIC (CHECKSIGMUX) › 11.6.5 Hashstone Tapscript Leaf `0xc2` (SHRINCS and packed66 P-521)*
 
 **Formula** (**F_P521ExplicitZeroHashTypeRejected**):
 
